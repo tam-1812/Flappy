@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Flappy Tâm - Balanced</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 2;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#settings {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    padding: 10px;
+    display: none;
+    z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="game"></canvas>
+
+<div id="menu" class="overlay">
+    <h1>📚 Flappy Tâm</h1>
+    <button onclick="startGame()">Chơi</button>
+</div>
+
+<div id="gameOver" class="overlay" style="display:none;">
+    <h1>Gà Vậy Em? 🐔</h1>
+    <button onclick="restartGame()">Chơi Lại</button>
+    <button onclick="goMenu()">Menu</button>
+</div>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let gameRunning = false;
+
+// ===== BIRD (đã giảm độ bay) =====
+let bird = { x: 100, y: canvas.height * 0.6, vy: 0 };
+
+let pipes = [];
+let score = 0;
+
+// 🔥 CHỈNH Ở ĐÂY
+let gravity = 0.6;   // tăng nhẹ
+let jump = -6;       // giảm lực nhảy
+
+let pipeTimer = 0;
+let pipeInterval = 100;
+
+// INPUT
+function flap() {
+    if (!gameRunning) return;
+    bird.vy = jump;
+}
+
+document.addEventListener("keydown", e => {
+    if (e.code === "Space") flap();
+});
+document.addEventListener("click", flap);
+document.addEventListener("touchstart", flap);
+
+// START
+function startGame() {
+    document.getElementById("menu").style.display = "none";
+    gameRunning = true;
+}
+
+// PIPE (map thấp hơn)
+function spawnPipe() {
+    let gap = 170;
+
+    let minTop = canvas.height * 0.2;
+    let maxTop = canvas.height * 0.6;
+
+    let top = Math.random() * (maxTop - minTop) + minTop;
+
+    pipes.push({
+        x: canvas.width,
+        top: top,
+        bottom: top + gap,
+        passed: false
+    });
+}
+
+// COLLISION
+function collision(p) {
+    return (
+        bird.x + 20 > p.x &&
+        bird.x < p.x + 80 &&
+        (bird.y < p.top || bird.y > p.bottom)
+    );
+}
+
+// UPDATE
+function update() {
+    if (!gameRunning) return;
+
+    bird.vy += gravity;
+    bird.y += bird.vy;
+
+    pipeTimer++;
+    if (pipeTimer > pipeInterval) {
+        spawnPipe();
+        pipeTimer = 0;
+    }
+
+    pipes.forEach(p => {
+        p.x -= 3;
+
+        if (collision(p)) endGame();
+
+        if (!p.passed && p.x + 80 < bird.x) {
+            score++;
+            p.passed = true;
+        }
+    });
+
+    pipes = pipes.filter(p => p.x + 80 > 0);
+
+    // chạm đất / trần
+    if (bird.y > canvas.height - 10 || bird.y < 0) {
+        endGame();
+    }
+}
+
+// SKY
+function drawSky() {
+    let grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    grad.addColorStop(0, "#6ec6ff");
+    grad.addColorStop(1, "#dff6ff");
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+// BIRD
+function drawBird() {
+    ctx.fillStyle = "yellow";
+    ctx.beginPath();
+    ctx.arc(bird.x, bird.y, 12, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+// BOOKS
+function drawBooks() {
+    ctx.fillStyle = "#8B4513";
+
+    pipes.forEach(p => {
+        ctx.fillRect(p.x, 0, 80, p.top);
+        ctx.fillRect(p.x, p.bottom, 80, canvas.height);
+    });
+}
+
+// DRAW
+function draw() {
+    drawSky();
+    drawBooks();
+    drawBird();
+
+    ctx.fillStyle = "black";
+    ctx.font = "30px Arial";
+    ctx.fillText("Áp lực: " + score, 20, 40);
+}
+
+// LOOP
+function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+}
+loop();
+
+// GAME OVER
+function endGame() {
+    gameRunning = false;
+    document.getElementById("gameOver").style.display = "flex";
+}
+
+// RESTART
+function restartGame() {
+    bird = { x: 100, y: canvas.height * 0.6, vy: 0 };
+    pipes = [];
+    score = 0;
+    pipeTimer = 0;
+    document.getElementById("gameOver").style.display = "none";
+    gameRunning = true;
+}
+
+// MENU
+function goMenu() {
+    document.getElementById("gameOver").style.display = "none";
+    document.getElementById("menu").style.display = "flex";
+    gameRunning = false;
+}
+</script>
+
+</body>
+</html>
