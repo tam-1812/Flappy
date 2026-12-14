@@ -1,238 +1,3664 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<title>Flappy Tâm - Balanced</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOP AHKT - Cày Thuê & Bán Acc Blox Fruits</title>
+    <style>
+        /* =====================================================================
+           1. THIẾT LẬP CƠ BẢN & BẢNG MÀU TÍM-ĐEN GOJO SHOP AHKT
+           ===================================================================== */
+        :root {
+            --bg-dark: #070412;
+            --bg-card: #120926;
+            --bg-card-2: #190d34;
+            --bg-input: #0a0518;
+            --purple: #9333ea;
+            --purple-bright: #c084fc;
+            --purple-deep: #581c87;
+            --gold: #facc15;
+            --gold-dark: #eab308;
+            --cyan: #22d3ee;
+            --emerald: #34d399;
+            --pink: #f472b6;
+            --red: #f87171;
+            --text-main: #f5f3ff;
+            --text-muted: #a79ec7;
+            --border: rgba(168, 85, 247, 0.35);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+        }
 
-<style>
-body {
-    margin: 0;
-    overflow: hidden;
-    font-family: Arial;
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-.overlay {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.4);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    z-index: 2;
-}
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(147, 51, 234, 0.24), transparent 36%),
+                radial-gradient(circle at 85% 15%, rgba(192, 132, 252, 0.16), transparent 34%),
+                radial-gradient(circle at 50% 85%, rgba(88, 28, 135, 0.28), transparent 45%),
+                var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.55;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
 
-button {
-    padding: 10px 20px;
-    margin: 10px;
-    font-size: 18px;
-    cursor: pointer;
-}
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-#settings {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: white;
-    padding: 10px;
-    display: none;
-    z-index: 3;
-}
-</style>
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* =====================================================================
+           2. THANH ĐIỀU HƯỚNG (HEADER)
+           ===================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(10, 5, 24, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 8px 30px rgba(88, 28, 135, 0.35);
+        }
+
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 68px;
+            padding: 10px 0;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #c084fc 0%, #9333ea 52%, #db2777 100%);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid rgba(243, 232, 255, 0.55);
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.55);
+        }
+
+        .brand-crown {
+            position: absolute;
+            top: -9px;
+            right: -6px;
+            width: 18px;
+            height: 14px;
+            transform: rotate(14deg);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+        }
+
+        .brand-title {
+            font-weight: 900;
+            font-size: 20px;
+            letter-spacing: 0.6px;
+            background: linear-gradient(90deg, #ffffff, #f3e8ff, #d8b4fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+            display: block;
+            font-size: 10px;
+            color: #d8b4fe;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link {
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #e9d5ff;
+            transition: background 0.18s, color 0.18s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active-view {
+            background: rgba(147, 51, 234, 0.28);
+            color: #ffffff;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Hệ thống nút bấm nhiều màu sắc */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #a855f7, #7e22ce);
+            color: #ffffff;
+            border: 1px solid rgba(233, 213, 255, 0.45);
+            box-shadow: 0 4px 16px rgba(147, 51, 234, 0.42);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fde047, #eab308);
+            color: #161000;
+            border: 1px solid #fef08a;
+            box-shadow: 0 4px 16px rgba(250, 204, 21, 0.35);
+        }
+
+        .btn-cyan {
+            background: linear-gradient(135deg, #22d3ee, #0284c7);
+            color: #041522;
+            border: 1px solid #a5f3fc;
+            box-shadow: 0 4px 16px rgba(34, 211, 238, 0.32);
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #34d399, #059669);
+            color: #042118;
+            border: 1px solid #a7f3d0;
+            box-shadow: 0 4px 16px rgba(52, 211, 153, 0.32);
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #f472b6, #db2777);
+            color: #ffffff;
+            border: 1px solid #fbcfe8;
+            box-shadow: 0 4px 16px rgba(244, 114, 182, 0.32);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f87171, #dc2626);
+            color: #ffffff;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-dark {
+            background: #1b0f38;
+            color: #e9d5ff;
+            border: 1px solid var(--border);
+        }
+
+        .user-wallet-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 12px;
+            background: #1a0d36;
+            border: 1px solid rgba(250, 204, 21, 0.55);
+            text-align: left;
+        }
+
+        .user-wallet-name {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #e9d5ff;
+        }
+
+        .user-wallet-bal {
+            display: block;
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .badge-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        /* =====================================================================
+           3. BANNER GOJO CHUYỂN ĐỘNG & BẢNG TOP NẠP THÁNG 12/2026
+           ===================================================================== */
+        .main-section {
+            padding: 20px 0 36px;
+        }
+
+        .section-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .gojo-hero,
+        .boost-page-banner {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-xl);
+            border: 2px solid rgba(192, 132, 252, 0.5);
+            background:
+                radial-gradient(circle at 78% 35%, rgba(168, 85, 247, 0.42), transparent 48%),
+                linear-gradient(125deg, #16072e 0%, #2a0c52 52%, #110624 100%);
+            padding: 24px;
+            box-shadow: 0 16px 42px rgba(88, 28, 135, 0.42);
+        }
+
+        .gojo-hero-grid,
+        .boost-page-banner {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .gojo-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .pill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            background: rgba(168, 85, 247, 0.22);
+            border: 1px solid rgba(216, 180, 254, 0.4);
+            color: #f3e8ff;
+        }
+
+        .pill-gold {
+            background: rgba(250, 204, 21, 0.16);
+            border-color: rgba(250, 204, 21, 0.55);
+            color: var(--gold);
+        }
+
+        .gojo-heading {
+            font-size: 30px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .gojo-heading span {
+            color: var(--gold);
+            text-shadow: 0 0 22px rgba(250, 204, 21, 0.35);
+        }
+
+        .gojo-desc {
+            font-size: 14px;
+            color: #e9d5ff;
+            margin-bottom: 16px;
+            max-width: 650px;
+        }
+
+        .announce-box {
+            background: rgba(9, 4, 22, 0.78);
+            border: 1px solid rgba(192, 132, 252, 0.45);
+            border-left: 4px solid var(--gold);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            font-size: 13px;
+            color: #fef08a;
+            margin-bottom: 18px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .gojo-art-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(216, 180, 254, 0.45);
+            background:
+                radial-gradient(circle at 50% 30%, rgba(192, 132, 252, 0.35), transparent 65%),
+                linear-gradient(180deg, #1b0b38 0%, #0b0519 100%);
+            padding: 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .gojo-svg-wrap {
+            width: 100%;
+            max-width: 290px;
+            margin: 0 auto 10px;
+        }
+
+        .gojo-art-caption {
+            font-size: 12px;
+            font-weight: 800;
+            color: #e9d5ff;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .gojo-art-sub {
+            font-size: 11px;
+            color: var(--purple-bright);
+            margin-top: 2px;
+        }
+
+        /* Bảng TOP NẠP THÁNG 12/2026 ngay dưới ảnh Gojo */
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .top-nap-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .top-item {
+            background: var(--bg-card-2);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .top-item.rank-1 {
+            border-color: rgba(250, 204, 21, 0.8);
+            background: linear-gradient(160deg, rgba(250, 204, 21, 0.14), rgba(25, 13, 52, 0.95));
+        }
+
+        .top-item.rank-2 {
+            border-color: rgba(203, 213, 225, 0.65);
+        }
+
+        .top-item.rank-3 {
+            border-color: rgba(251, 146, 60, 0.65);
+        }
+
+        .top-rank {
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .top-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffffff;
+            word-break: break-word;
+        }
+
+        .top-amount {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--emerald);
+        }
+
+        /* =====================================================================
+           4. NẠP THẺ CÀO CÓ HÌNH THẺ TRỰC QUAN
+           ===================================================================== */
+        .topup-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .card-types-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-visual-btn {
+            text-align: left;
+            border-radius: var(--radius-md);
+            padding: 12px;
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            background: var(--bg-input);
+            transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card-visual-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--purple-bright);
+        }
+
+        .card-visual-btn.active {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.28);
+            background: #1b0e3b;
+        }
+
+        .card-graphic {
+            height: 64px;
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: #ffffff;
+            font-weight: 900;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .card-g-zing { background: linear-gradient(135deg, #0284c7, #2563eb); }
+        .card-g-garena { background: linear-gradient(135deg, #e11d48, #ea580c); }
+        .card-g-viettel { background: linear-gradient(135deg, #059669, #0d9488); }
+        .card-g-mobi { background: linear-gradient(135deg, #1d4ed8, #4f46e5); }
+        .card-g-vina { background: linear-gradient(135deg, #0891b2, #3b82f6); }
+        .card-g-other { background: linear-gradient(135deg, #7e22ce, #c026d3); }
+
+        .card-g-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .card-g-chip {
+            width: 20px;
+            height: 14px;
+            border-radius: 4px;
+            background: rgba(250, 204, 21, 0.85);
+        }
+
+        .card-g-bot {
+            font-size: 10px;
+            opacity: 0.9;
+            font-weight: 700;
+        }
+
+        .card-meta-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .card-meta-rate {
+            font-size: 11px;
+            color: var(--emerald);
+            font-weight: 700;
+        }
+
+        .form-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: #e9d5ff;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 11px;
+            background: #140b2c;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .account-banner-note {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(147, 51, 234, 0.16);
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .history-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--bg-card-2);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            font-size: 12px;
+        }
+
+        .status-chip {
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .st-pending {
+            background: rgba(250, 204, 21, 0.18);
+            color: var(--gold);
+        }
+
+        .st-approved,
+        .st-completed {
+            background: rgba(52, 211, 153, 0.18);
+            color: var(--emerald);
+        }
+
+        .st-rejected {
+            background: rgba(248, 113, 113, 0.18);
+            color: var(--red);
+        }
+
+        .st-working {
+            background: rgba(34, 211, 238, 0.18);
+            color: var(--cyan);
+        }
+
+        /* =====================================================================
+           5. DANH MỤC ACC BLOX FRUITS (10K -> 1TR)
+           ===================================================================== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            background: var(--bg-card-2);
+            border: 1px solid var(--border);
+            color: #e9d5ff;
+        }
+
+        .filter-btn.active {
+            background: var(--gold);
+            color: #141000;
+            border-color: var(--gold);
+        }
+
+        .tier-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .tier-box {
+            background: linear-gradient(180deg, #1b0e38 0%, #110826 100%);
+            border: 1.5px solid rgba(168, 85, 247, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 14px 8px;
+            text-align: center;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 20px rgba(5, 2, 14, 0.4);
+        }
+
+        .tier-box:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(147, 51, 234, 0.32);
+        }
+
+        .tier-emblem-ring {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 10px;
+            border-radius: 999px;
+            background: rgba(147, 51, 234, 0.16);
+            border: 1.5px solid rgba(192, 132, 252, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tier-price {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .tier-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin: 2px 0 7px;
+        }
+
+        .tier-game-pill {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--gold);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            background: rgba(250, 204, 21, 0.08);
+            margin-bottom: 8px;
+        }
+
+        .tier-sold {
+            font-size: 11px;
+            font-weight: 800;
+            color: #e9d5ff;
+            margin-bottom: 2px;
+        }
+
+        .tier-stock {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--emerald);
+        }
+
+        .acc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .acc-card {
+            background: var(--bg-card-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .acc-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--purple-bright);
+            box-shadow: 0 12px 26px rgba(147, 51, 234, 0.26);
+        }
+
+        .acc-art-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: linear-gradient(125deg, rgba(88, 28, 135, 0.42), rgba(12, 6, 28, 0.95) 68%, rgba(250, 204, 21, 0.12));
+            border: 1px solid rgba(216, 180, 254, 0.35);
+            margin-top: 8px;
+        }
+
+        .acc-art-svg-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: radial-gradient(circle at 30% 25%, rgba(192, 132, 252, 0.3), rgba(8, 4, 20, 0.96));
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .acc-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+
+        .acc-mini-tag {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(168, 85, 247, 0.24);
+            border: 1px solid rgba(216, 180, 254, 0.4);
+            color: #f3e8ff;
+        }
+
+        .acc-mini-tag.gold {
+            background: rgba(250, 204, 21, 0.18);
+            border-color: rgba(250, 204, 21, 0.55);
+            color: var(--gold);
+        }
+
+        .acc-stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .acc-stat-pill {
+            background: rgba(10, 5, 24, 0.85);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 8px;
+            padding: 5px 6px;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 800;
+            color: #e9d5ff;
+        }
+
+        .acc-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .acc-code {
+            font-size: 11px;
+            font-weight: 900;
+            padding: 3px 9px;
+            border-radius: 8px;
+            background: rgba(168, 85, 247, 0.25);
+            color: #f3e8ff;
+        }
+
+        .acc-price {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .acc-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 6px;
+        }
+
+        .acc-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .acc-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .acc-stock-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .acc-sold-pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(168, 85, 247, 0.16);
+            border: 1px solid rgba(216, 180, 254, 0.35);
+            color: #e9d5ff;
+        }
+
+        .acc-rem-pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: var(--emerald);
+        }
+
+        .acc-showcase-card {
+            background: linear-gradient(180deg, #1b0e38 0%, #100724 100%);
+            border: 1.5px solid rgba(168, 85, 247, 0.42);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .acc-showcase-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--purple-bright);
+            box-shadow: 0 12px 28px rgba(147, 51, 234, 0.3);
+        }
+
+        .acc-showcase-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .acc-code-pill {
+            font-size: 11px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(88, 28, 135, 0.55);
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            color: #e9d5ff;
+        }
+
+        .acc-showcase-price {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .acc-showcase-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(8, 4, 20, 0.78);
+            border: 1px solid rgba(168, 85, 247, 0.28);
+        }
+
+        .acc-showcase-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(24, 12, 52, 0.95);
+            border: 1.5px solid rgba(192, 132, 252, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .acc-showcase-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .acc-showcase-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .acc-showcase-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .acc-showcase-stat {
+            background: rgba(9, 4, 22, 0.85);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 10px;
+            padding: 6px 8px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: #f5f3ff;
+        }
+
+        .acc-showcase-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        /* =====================================================================
+           6. BẢNG CÀY THUÊ BLOX FRUITS
+           ===================================================================== */
+        .boost-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .boost-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .boost-card {
+            background: var(--bg-card-2);
+            border: 1px solid rgba(168, 85, 247, 0.32);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .boost-card.featured {
+            border-color: rgba(250, 204, 21, 0.65);
+            background: linear-gradient(160deg, rgba(250, 204, 21, 0.09), rgba(25, 13, 52, 0.96));
+        }
+
+        .boost-name {
+            font-size: 14px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .boost-req {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .boost-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .boost-price {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .boost-card-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .boost-thumb-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: radial-gradient(circle at 30% 25%, rgba(192, 132, 252, 0.28), rgba(10, 5, 24, 0.95));
+            border: 1px solid rgba(216, 180, 254, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Banner chuyển sang trang riêng Cày Thuê Blox Fruit */
+        .boost-page-jump-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 24px;
+            border-radius: var(--radius-xl);
+            border: 2px solid rgba(250, 204, 21, 0.55);
+            background:
+                radial-gradient(circle at 12% 50%, rgba(168, 85, 247, 0.35), transparent 45%),
+                radial-gradient(circle at 90% 50%, rgba(34, 211, 238, 0.22), transparent 45%),
+                linear-gradient(125deg, #1a0938 0%, #270e4f 55%, #120726 100%);
+            box-shadow: 0 14px 34px rgba(88, 28, 135, 0.38);
+        }
+
+        .boost-jump-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        /* Hiệu ứng chuyển động ảnh Gojo & Mascot nổi */
+        @keyframes gojoFloat {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                transform: translateY(-9px) scale(1.02);
+            }
+        }
+
+        @keyframes gojoAuraPulse {
+            0%, 100% {
+                opacity: 0.45;
+                transform: scale(0.96);
+            }
+            50% {
+                opacity: 0.85;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes gojoHollowSpin {
+            0% {
+                transform: rotate(0deg) scale(0.95);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.08);
+            }
+            100% {
+                transform: rotate(360deg) scale(0.95);
+            }
+        }
+
+        .gojo-svg-wrap svg {
+            animation: gojoFloat 3.6s ease-in-out infinite;
+            transform-origin: center bottom;
+            filter: drop-shadow(0 12px 24px rgba(168, 85, 247, 0.45));
+        }
+
+        .gojo-aura-ring {
+            animation: gojoAuraPulse 3.2s ease-in-out infinite;
+            transform-origin: 140px 105px;
+        }
+
+        .gojo-hollow-orb {
+            animation: gojoHollowSpin 6s linear infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .floating-gojo-mascot {
+            position: fixed;
+            left: 16px;
+            bottom: 18px;
+            z-index: 45;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 14px 7px 7px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(30, 12, 64, 0.96), rgba(88, 28, 135, 0.96));
+            border: 2px solid var(--gold);
+            box-shadow: 0 10px 28px rgba(147, 51, 234, 0.55);
+            animation: gojoFloat 3.2s ease-in-out infinite;
+        }
+
+        .floating-gojo-mascot:hover {
+            border-color: #ffffff;
+            box-shadow: 0 12px 32px rgba(250, 204, 21, 0.45);
+        }
+
+        .mascot-avatar-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 35% 30%, #e9d5ff, #9333ea 65%, #3b0764);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1.5px solid #ffffff;
+        }
+
+        .mascot-text-wrap {
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        .mascot-title {
+            display: block;
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 0.4px;
+        }
+
+        .mascot-sub {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* =====================================================================
+           7. HỘP THƯ PHẢN HỒI KHÁCH & ADMIN
+           ===================================================================== */
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .fb-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 430px;
+            overflow-y: auto;
+        }
+
+        .fb-item {
+            background: var(--bg-card-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+        }
+
+        .fb-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--purple-bright);
+            margin-bottom: 6px;
+        }
+
+        .fb-content {
+            font-size: 13px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .fb-reply {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(52, 211, 153, 0.12);
+            border-left: 3px solid var(--emerald);
+            font-size: 12px;
+            color: #d1fae5;
+        }
+
+        /* =====================================================================
+           8. KHU VỰC ADMIN QUẢN LÝ
+           ===================================================================== */
+        .admin-shell {
+            background: #100824;
+            border: 2px solid var(--gold);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            box-shadow: 0 0 40px rgba(250, 204, 21, 0.15);
+        }
+
+        .admin-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .admin-tab-btn {
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            background: #1b0f38;
+            color: #e9d5ff;
+            border: 1px solid transparent;
+        }
+
+        .admin-tab-btn.active {
+            background: var(--gold);
+            color: #141000;
+        }
+
+        .admin-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        /* =====================================================================
+           9. MODAL, TOAST & FOOTER
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(3, 1, 10, 0.84);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #150b2e;
+            border: 2px solid rgba(192, 132, 252, 0.65);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: #ef4444;
+        }
+
+        .auth-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: var(--bg-input);
+            padding: 5px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+        }
+
+        .toast-wrap {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 80;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 360px;
+        }
+
+        .toast-msg {
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+            background: #1e1042;
+            border: 1px solid var(--purple-bright);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        .toast-msg.success {
+            background: #064e3b;
+            border-color: var(--emerald);
+        }
+
+        .toast-msg.error {
+            background: #7f1d1d;
+            border-color: var(--red);
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--border);
+            background: #090417;
+            padding: 24px 0;
+            margin-top: 32px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        /* =====================================================================
+           10. RESPONSIVE MOBILE & TABLET
+           ===================================================================== */
+        @media (max-width: 1024px) {
+            .gojo-hero-grid,
+            .topup-layout,
+            .feedback-grid,
+            .admin-two-col,
+            .boost-page-banner {
+                grid-template-columns: 1fr;
+            }
+            .top-nap-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tier-overview-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .acc-grid,
+            .boost-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .gojo-heading {
+                font-size: 24px;
+            }
+            .top-nap-grid,
+            .card-types-grid,
+            .tier-overview-grid,
+            .acc-grid,
+            .boost-grid,
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .floating-gojo-mascot {
+                left: 10px;
+                bottom: 12px;
+                padding: 6px 10px 6px 6px;
+            }
+            .mascot-text-wrap {
+                display: none;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<canvas id="game"></canvas>
+    <!-- =====================================================================
+         THANH HEADER CHÍNH
+         ===================================================================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand-logo" onclick="switchCustomerPage('shop')">
+                <div class="brand-mark">
+                    <svg class="brand-crown" viewBox="0 0 24 18" aria-hidden="true">
+                        <path d="M2 15 L4 4 L9 9 L12 2 L15 9 L20 4 L22 15 Z" fill="#facc15" stroke="#fef08a" stroke-width="1" stroke-linejoin="round" />
+                    </svg>
+                    AH
+                </div>
+                <div>
+                    <span class="brand-title">SHOP AHKT</span>
+                    <span class="brand-sub">BLOX FRUITS &bull; ROBLOX</span>
+                </div>
+            </a>
 
-<div id="menu" class="overlay">
-    <h1>📚 Flappy Tâm</h1>
-    <button onclick="startGame()">Chơi</button>
-</div>
+            <nav class="nav-links">
+                <a href="#top-nap-section" class="nav-link" onclick="switchCustomerPage('shop')">Top Nạp</a>
+                <a href="#topup-section" class="nav-link" onclick="switchCustomerPage('shop')">Nạp Thẻ</a>
+                <a href="#acc-section" class="nav-link" onclick="switchCustomerPage('shop')">Bán Acc</a>
+                <button type="button" id="navBoostingPageBtn" class="nav-link" onclick="switchCustomerPage('boosting')">
+                    Cày Thuê Blox Fruit
+                </button>
+                <a href="#feedback-section" class="nav-link" onclick="switchCustomerPage('shop')">Phản Hồi</a>
+            </nav>
 
-<div id="gameOver" class="overlay" style="display:none;">
-    <h1>Gà Vậy Em? 🐔</h1>
-    <button onclick="restartGame()">Chơi Lại</button>
-    <button onclick="goMenu()">Menu</button>
-</div>
+            <div class="header-actions">
+                <!-- Khi chưa đăng nhập tài khoản khách -->
+                <button type="button" id="authGuestBtn" class="btn btn-purple" onclick="openCustomerAuthModal('login')">
+                    Đăng nhập / Đăng ký
+                </button>
 
-<script>
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
+                <!-- Khi đã đăng nhập tài khoản khách -->
+                <div id="authUserPanel" class="hidden" style="display: none; align-items: center; gap: 6px;">
+                    <button type="button" class="user-wallet-pill" onclick="openCustomerHistoryModal()" title="Xem ví tiền & lịch sử giao dịch">
+                        <div>
+                            <span id="customerUsernameDisplay" class="user-wallet-name">Khách</span>
+                            <span id="customerWalletDisplay" class="user-wallet-bal">0đ</span>
+                        </div>
+                    </button>
+                    <button type="button" class="btn btn-cyan" onclick="openCustomerHistoryModal()">
+                        Lịch sử <span id="customerHistoryBadge" class="badge-count hidden">0</span>
+                    </button>
+                    <button type="button" class="btn btn-danger" onclick="logoutCustomerAccount()" title="Đăng xuất">
+                        Thoát
+                    </button>
+                </div>
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+                <a href="https://zalo.me/0868455143" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+                    Zalo: 0868.455.143
+                </a>
 
-let gameRunning = false;
+                <button type="button" id="adminEntryBtn" class="btn btn-gold" onclick="handleAdminEntryClick()">
+                    Khu vực Admin
+                </button>
+            </div>
+        </div>
+    </header>
 
-// ===== BIRD (đã giảm độ bay) =====
-let bird = { x: 100, y: canvas.height * 0.6, vy: 0 };
+    <!-- =====================================================================
+         TRANG CHỦ KHÁCH MUA HÀNG
+         ===================================================================== -->
+    <main id="customerStorefront" class="main-section">
+        <div id="top" class="container section-stack">
 
-let pipes = [];
-let score = 0;
+            <!-- 1. BANNER GOJO NỔI BẬT -->
+            <section class="gojo-hero">
+                <div class="gojo-hero-grid">
+                    <div>
+                        <div class="gojo-badge-row">
+                            <span class="pill-tag pill-gold">SHOP AHKT • BLOX FRUITS</span>
+                            <span class="pill-tag">Uy Tín • Nhanh Chóng • Giá Tốt</span>
+                            <span class="pill-tag">Hỗ Trợ Zalo: 0868.455.143</span>
+                        </div>
+                        <h1 class="gojo-heading">
+                            Cày Thuê &amp; Bán Acc <span>Blox Fruits</span> Chuẩn Xác
+                        </h1>
+                        <p class="gojo-desc">
+                            Nạp thẻ cào Zing, Garena, Viettel, Mobifone, Vinaphone cực nhanh — Mua acc đa dạng từ 10K đến 1TR — Đặt cày thuê giá tốt (5K F 10K, Tushita 50K, 1 Đai 40K, 5M Beli 10K).
+                        </p>
+                        <div class="announce-box">
+                            <strong>Thông báo:</strong> <span id="shopAnnouncementText"></span>
+                        </div>
+                        <div class="hero-cta-row">
+                            <a href="#topup-section" class="btn btn-gold" onclick="switchCustomerPage('shop')">Nạp Thẻ Ngay</a>
+                            <a href="#acc-section" class="btn btn-purple" onclick="switchCustomerPage('shop')">Xem Acc 10K - 1TR</a>
+                            <button type="button" class="btn btn-cyan" onclick="switchCustomerPage('boosting')">Trang Cày Thuê Blox Fruit</button>
+                            <a href="#feedback-section" class="btn btn-pink" onclick="switchCustomerPage('shop')">Gửi Phản Hồi Shop</a>
+                        </div>
+                    </div>
 
-// 🔥 CHỈNH Ở ĐÂY
-let gravity = 0.6;   // tăng nhẹ
-let jump = -6;       // giảm lực nhảy
+                    <div class="gojo-art-card">
+                        <div class="gojo-svg-wrap">
+                            <svg viewBox="0 0 280 210" width="100%" height="auto" role="img" aria-label="Gojo Satoru SHOP AHKT chuyển động">
+                                <defs>
+                                    <linearGradient id="gojoAura" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#c084fc" />
+                                        <stop offset="50%" stop-color="#9333ea" />
+                                        <stop offset="100%" stop-color="#3b0764" />
+                                    </linearGradient>
+                                    <linearGradient id="gojoHair" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ffffff" />
+                                        <stop offset="100%" stop-color="#ddd6fe" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="gojo-aura-ring" cx="140" cy="105" r="84" fill="url(#gojoAura)" />
+                                <circle cx="140" cy="105" r="64" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-dasharray="6 5" opacity="0.72" />
+                                <!-- Áo choàng tối -->
+                                <path d="M72 198 C80 148, 108 134, 140 134 C172 134, 200 148, 208 198 Z" fill="#180b33" stroke="#a855f7" stroke-width="2" />
+                                <path d="M116 136 L140 178 L164 136" fill="none" stroke="#c084fc" stroke-width="3" />
+                                <!-- Đầu & tóc trắng đặc trưng -->
+                                <path d="M92 88 L82 64 L106 72 L114 42 L132 64 L144 36 L156 64 L176 44 L178 72 L200 62 L188 90 C192 114, 172 134, 140 134 C108 134, 88 114, 92 88 Z" fill="url(#gojoHair)" />
+                                <!-- Băng bịt mắt tím-đen -->
+                                <rect x="98" y="84" width="84" height="18" rx="6" fill="#0f0720" stroke="#c084fc" stroke-width="1.5" />
+                                <path d="M182 93 L206 106" stroke="#c084fc" stroke-width="3" stroke-linecap="round" />
+                                <!-- Hiệu ứng Hư Vô Tím xoay chuyển động trên tay -->
+                                <g class="gojo-hollow-orb">
+                                    <circle cx="218" cy="128" r="21" fill="none" stroke="#e879f9" stroke-width="2" stroke-dasharray="5 4" />
+                                    <circle cx="218" cy="128" r="15" fill="#a855f7" opacity="0.45" />
+                                    <circle cx="218" cy="128" r="7" fill="#ffffff" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="gojo-art-caption">SHOP AHKT • LIMITLESS ANIMATED</div>
+                        <div class="gojo-art-sub">Cày Thuê &amp; Bán Acc Blox Fruits Nhanh Gọn</div>
+                    </div>
+                </div>
+            </section>
 
-let pipeTimer = 0;
-let pipeInterval = 100;
+            <!-- 2. BẢNG TOP NẠP THÁNG 12/2026 NGAY DƯỚI ẢNH GOJO -->
+            <section id="top-nap-section" class="panel-card">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">TOP NẠP THÁNG 12/2026</h2>
+                        <p class="section-sub">Bảng xếp hạng thành viên nạp nhiều nhất tại SHOP AHKT</p>
+                    </div>
+                    <a href="#topup-section" class="btn btn-gold">Nạp Vào Top Ngay</a>
+                </div>
+                <div id="topNapList" class="top-nap-grid"></div>
+            </section>
 
-// INPUT
-function flap() {
-    if (!gameRunning) return;
-    bird.vy = jump;
-}
+            <!-- 3. NẠP THẺ CÀO CÓ HÌNH THẺ TRỰC QUAN -->
+            <section id="topup-section" class="panel-card">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">NẠP THẺ CÀO TỰ ĐỘNG / DUYỆT NHANH</h2>
+                        <p class="section-sub">Chọn loại thẻ có hình minh họa bên dưới, nhập thông tin và gửi duyệt vào ví tài khoản</p>
+                    </div>
+                </div>
 
-document.addEventListener("keydown", e => {
-    if (e.code === "Space") flap();
-});
-document.addEventListener("click", flap);
-document.addEventListener("touchstart", flap);
+                <div class="topup-layout">
+                    <div>
+                        <div class="card-types-grid" id="cardTypesGrid"></div>
+                        <div class="form-box">
+                            <div class="form-label">Trạng thái thẻ của tài khoản hiện tại</div>
+                            <div id="customerRecentTopups" class="history-list"></div>
+                        </div>
+                    </div>
 
-// START
-function startGame() {
-    document.getElementById("menu").style.display = "none";
-    gameRunning = true;
-}
+                    <form id="topupForm" class="form-box" onsubmit="handleCustomerTopup(event)">
+                        <div class="account-banner-note">
+                            <span id="topupAccountLabel">Đang nạp cho tài khoản: <strong>Chưa đăng nhập</strong></span>
+                            <button type="button" id="topupAuthQuickBtn" class="btn btn-purple" onclick="openCustomerAuthModal('login')">
+                                Đăng nhập / Đăng ký
+                            </button>
+                        </div>
 
-// PIPE (map thấp hơn)
-function spawnPipe() {
-    let gap = 170;
+                        <div class="form-group">
+                            <label class="form-label" for="topupPlayerName">Tên Nhân Vật / Biệt Danh (Hiển thị Top Nạp)</label>
+                            <input type="text" id="topupPlayerName" class="form-control" placeholder="VD: minh_blox26 hoặc tên nhân vật..." required>
+                        </div>
 
-    let minTop = canvas.height * 0.2;
-    let maxTop = canvas.height * 0.6;
+                        <div class="form-group">
+                            <label class="form-label" for="cardAmount">Mệnh Giá Thẻ</label>
+                            <select id="cardAmount" class="form-control">
+                                <option value="10000">10.000đ</option>
+                                <option value="20000">20.000đ</option>
+                                <option value="50000" selected>50.000đ</option>
+                                <option value="100000">100.000đ</option>
+                                <option value="200000">200.000đ</option>
+                                <option value="500000">500.000đ</option>
+                                <option value="1000000">1.000.000đ</option>
+                            </select>
+                        </div>
 
-    let top = Math.random() * (maxTop - minTop) + minTop;
+                        <div class="form-row-2 form-group">
+                            <div>
+                                <label class="form-label" for="cardSerial">Số Seri Thẻ</label>
+                                <input type="text" id="cardSerial" class="form-control" placeholder="Nhập số seri..." required>
+                            </div>
+                            <div>
+                                <label class="form-label" for="cardPin">Mã Thẻ (PIN)</label>
+                                <input type="text" id="cardPin" class="form-control" placeholder="Nhập mã thẻ..." required>
+                            </div>
+                        </div>
 
-    pipes.push({
-        x: canvas.width,
-        top: top,
-        bottom: top + gap,
-        passed: false
-    });
-}
+                        <button type="submit" class="btn btn-gold" style="width: 100%; padding: 12px;">
+                            GỬI THẺ NẠP NGAY
+                        </button>
+                    </form>
+                </div>
+            </section>
 
-// COLLISION
-function collision(p) {
-    return (
-        bird.x + 20 > p.x &&
-        bird.x < p.x + 80 &&
-        (bird.y < p.top || bird.y > p.bottom)
-    );
-}
+            <!-- 4. DANH MỤC ACC BLOX FRUITS (10K -> 1TR) -->
+            <!-- 4. DANH MỤC ACC BLOX FRUITS (10K -> 5TR) -->
+            <section id="acc-section" class="panel-card">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">KHO ACC BLOX FRUITS (10K - 5TR)</h2>
+                        <p class="section-sub">Đầy đủ các mốc: Acc Blox Fruit 10k, 20k, 50k, 100k, 250k, 500k, 1tr, 2tr5, 5tr — Mua xong nhận tài khoản ngay trong Lịch sử</p>
+                    </div>
+                </div>
 
-// UPDATE
-function update() {
-    if (!gameRunning) return;
+                <div id="tierOverviewGrid" class="tier-overview-grid"></div>
 
-    bird.vy += gravity;
-    bird.y += bird.vy;
+                <div id="accFilterBar" class="filter-bar"></div>
 
-    pipeTimer++;
-    if (pipeTimer > pipeInterval) {
-        spawnPipe();
-        pipeTimer = 0;
-    }
+                <div id="accListGrid" class="acc-grid"></div>
+            </section>
 
-    pipes.forEach(p => {
-        p.x -= 3;
+            <!-- 5. KHỐI CHUYỂN NHANH QUA TRANG CÀY THUÊ BLOX FRUIT -->
+            <section id="boost-section" class="boost-page-jump-banner">
+                <div class="boost-jump-left">
+                    <div class="mascot-avatar-box" style="width: 52px; height: 52px;">
+                        <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+                            <circle cx="24" cy="24" r="20" fill="rgba(192,132,252,0.25)" stroke="#e9d5ff" stroke-width="1.5" />
+                            <path d="M12 22 L10 15 L17 17 L20 10 L25 16 L29 10 L33 17 L38 15 L36 22 C36 29, 31 34, 24 34 C17 34, 12 29, 12 22 Z" fill="#ffffff" />
+                            <rect x="14" y="21" width="20" height="5" rx="2" fill="#0f0720" stroke="#c084fc" stroke-width="1" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="pill-tag pill-gold" style="margin-bottom: 5px;">KHU VỰC CHUYÊN BIỆT</div>
+                        <h2 class="section-title" style="font-size: 19px;">CÀY THUÊ BLOX FRUIT</h2>
+                        <p class="section-sub">
+                            5K F (10K) • Tushita (50K) • 1 Đai (40K) • 5M Beli (10K) cùng toàn bộ gói cày có ảnh minh họa riêng
+                        </p>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-gold" style="padding: 12px 18px; font-size: 13px;" onclick="switchCustomerPage('boosting')">
+                    Mở Trang Cày Thuê Blox Fruit &rarr;
+                </button>
+            </section>
 
-        if (collision(p)) endGame();
+            <!-- 6. HỘP THƯ PHẢN HỒI GIỮA KHÁCH VÀ ADMIN -->
+            <section id="feedback-section" class="panel-card">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">HỘP THƯ PHẢN HỒI KHÁCH &amp; ADMIN</h2>
+                        <p class="section-sub">Gửi câu hỏi, góp ý hoặc phản hồi đơn hàng — Admin sẽ trả lời trực tiếp tại đây</p>
+                    </div>
+                </div>
 
-        if (!p.passed && p.x + 80 < bird.x) {
-            score++;
-            p.passed = true;
+                <div class="feedback-grid">
+                    <form id="feedbackForm" class="form-box" onsubmit="handleCustomerFeedback(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="fbSenderName">Tên của bạn</label>
+                            <input type="text" id="fbSenderName" class="form-control" placeholder="Nhập tên hoặc biệt danh..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="fbTopic">Chủ đề phản hồi</label>
+                            <select id="fbTopic" class="form-control">
+                                <option value="Hỏi về Acc Blox Fruits">Hỏi về Acc Blox Fruits</option>
+                                <option value="Hỏi về Đơn Cày Thuê">Hỏi về Đơn Cày Thuê</option>
+                                <option value="Hỗ trợ Nạp Thẻ / Ví Tiền">Hỗ trợ Nạp Thẻ / Ví Tiền</option>
+                                <option value="Góp ý cho SHOP AHKT">Góp ý cho SHOP AHKT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="fbContent">Nội dung phản hồi</label>
+                            <textarea id="fbContent" rows="4" class="form-control" placeholder="Nhập nội dung bạn muốn gửi cho Admin SHOP AHKT..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-pink" style="width: 100%; padding: 11px;">
+                            GỬI PHẢN HỒI CHO ADMIN
+                        </button>
+                    </form>
+
+                    <div id="customerFeedbackList" class="fb-list"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         TRANG RIÊNG: CÀY THUÊ BLOX FRUIT (CÓ BANNER GOJO & ẢNH TỪNG GÓI)
+         ===================================================================== -->
+    <section id="boostingPageView" class="main-section hidden">
+        <div class="container section-stack">
+            <div class="boost-page-banner">
+                <div>
+                    <div class="gojo-badge-row">
+                        <span class="pill-tag pill-gold">TRANG CÀY THUÊ BLOX FRUIT</span>
+                        <span class="pill-tag">5K F: 10.000đ • Tushita: 50.000đ</span>
+                        <span class="pill-tag">1 Đai: 40.000đ • 5M Beli: 10.000đ</span>
+                    </div>
+                    <h1 class="gojo-heading" style="font-size: 28px;">
+                        Dịch Vụ <span>Cày Thuê Blox Fruit</span> — SHOP AHKT
+                    </h1>
+                    <p class="gojo-desc" style="margin-bottom: 14px;">
+                        Mỗi gói cày đều có hình minh họa rõ ràng, cập nhật giá trực tiếp từ Admin và đặt đơn tự động vào ví tài khoản. Hỗ trợ nhanh qua Zalo 0868.455.143.
+                    </p>
+                    <div class="hero-cta-row">
+                        <button type="button" class="btn btn-gold" onclick="switchCustomerPage('shop')">
+                            &larr; Quay Lại Shop Chính
+                        </button>
+                        <a href="#topup-section" class="btn btn-purple" onclick="switchCustomerPage('shop')">
+                            Nạp Thêm Tiền Vào Ví
+                        </a>
+                        <a href="https://zalo.me/0868455143" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+                            Hỗ Trợ Zalo: 0868.455.143
+                        </a>
+                    </div>
+                </div>
+
+                <div class="gojo-art-card" style="padding: 16px;">
+                    <div class="gojo-svg-wrap" style="max-width: 220px;">
+                        <svg viewBox="0 0 280 180" width="100%" height="auto" role="img" aria-label="Gojo Cày Thuê Blox Fruit">
+                            <circle class="gojo-aura-ring" cx="140" cy="92" r="68" fill="rgba(168,85,247,0.32)" />
+                            <path d="M84 172 C90 132, 114 120, 140 120 C166 120, 190 132, 196 172 Z" fill="#180b33" stroke="#c084fc" stroke-width="2" />
+                            <path d="M98 78 L88 56 L110 64 L118 36 L134 56 L144 32 L156 56 L174 38 L176 64 L196 56 L186 80 C188 102, 170 120, 140 120 C110 120, 92 102, 98 78 Z" fill="#ffffff" />
+                            <rect x="102" y="75" width="76" height="16" rx="5" fill="#0f0720" stroke="#c084fc" stroke-width="1.5" />
+                            <g class="gojo-hollow-orb">
+                                <circle cx="206" cy="112" r="14" fill="#c084fc" opacity="0.45" />
+                                <circle cx="206" cy="112" r="6" fill="#ffffff" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="gojo-art-caption">CÀY THUÊ BLOX FRUIT • AHKT</div>
+                    <div class="gojo-art-sub">Nhanh Gọn • Uy Tín • Giá Chuẩn</div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">BẢNG GIÁ CÀY THUÊ BLOX FRUIT (<span id="boostTotalCountLabel">45</span> GÓI)</h2>
+                        <p class="section-sub">Đầy đủ 45 mục từ bảng giá SHOP AHKT • Áp dụng giá mới: 5K F = 10.000đ • Tushita = 50.000đ • 1 Đai = 40.000đ • 5M Beli = 10.000đ</p>
+                    </div>
+                    <button type="button" class="btn btn-dark" onclick="switchCustomerPage('shop')">Về Trang Chính</button>
+                </div>
+
+                <div class="boost-toolbar">
+                    <input type="text" id="boostSearchInput" class="form-control" style="max-width: 340px;" placeholder="Tìm dịch vụ cày thuê (VD: 5K F, Tushita, Beli, V4...)" oninput="filterServices()">
+                    <button type="button" class="filter-btn active" id="boostFilterAll" onclick="setBoostFilter('all')">Tất cả dịch vụ</button>
+                    <button type="button" class="filter-btn" id="boostFilterHot" onclick="setBoostFilter('hot')">Gói nổi bật &amp; giá cập nhật</button>
+                </div>
+
+                <div id="boostingGrid" class="boost-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mascot Gojo chuyển động nổi góc trái màn hình -->
+    <button type="button" class="floating-gojo-mascot" onclick="switchCustomerPage('boosting')" title="Mở trang Cày Thuê Blox Fruit">
+        <span class="mascot-avatar-box">
+            <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+                <path d="M12 22 L10 15 L17 17 L20 10 L25 16 L29 10 L33 17 L38 15 L36 22 C36 29, 31 34, 24 34 C17 34, 12 29, 12 22 Z" fill="#ffffff" />
+                <rect x="14" y="21" width="20" height="5" rx="2" fill="#0f0720" stroke="#c084fc" stroke-width="1" />
+                <circle cx="37" cy="34" r="5" fill="#e879f9" />
+            </svg>
+        </span>
+        <span class="mascot-text-wrap">
+            <span class="mascot-title">GOJO • AHKT</span>
+            <span class="mascot-sub">Cày Thuê Blox Fruit</span>
+        </span>
+    </button>
+
+    <!-- =====================================================================
+         GIAO DIỆN QUẢN TRỊ ADMIN (CHỈ HIỆN KHI ĐĂNG NHẬP @nhk1et15062012)
+         ===================================================================== -->
+    <section id="adminDashboard" class="main-section hidden">
+        <div class="container">
+            <div class="admin-shell">
+                <div class="admin-top-bar">
+                    <div>
+                        <h2 class="section-title" style="color: var(--gold);">BẢNG ĐIỀU KHIỂN ADMIN — SHOP AHKT</h2>
+                        <p class="section-sub">Mọi thay đổi ở đây đều đồng bộ trực tiếp sang trang khách mua hàng</p>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <button type="button" class="btn btn-cyan" onclick="exitAdminToStorefront()">Xem Trang Khách</button>
+                        <button type="button" class="btn btn-danger" onclick="logoutAdminSession()">Đăng xuất Admin</button>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button type="button" id="btn-tab-acc" class="admin-tab-btn active" onclick="switchAdminTab('tab-acc')">
+                        1. Đăng &amp; Kho Acc
+                    </button>
+                    <button type="button" id="btn-tab-orders" class="admin-tab-btn" onclick="switchAdminTab('tab-orders')">
+                        2. Đơn Cày &amp; Mua <span id="badgeTabOrders" class="badge-count hidden">0</span>
+                    </button>
+                    <button type="button" id="btn-tab-cards" class="admin-tab-btn" onclick="switchAdminTab('tab-cards')">
+                        3. Duyệt Thẻ &amp; Top Nạp <span id="badgeTabCards" class="badge-count hidden">0</span>
+                    </button>
+                    <button type="button" id="btn-tab-customers" class="admin-tab-btn" onclick="switchAdminTab('tab-customers')">
+                        4. Tài Khoản Khách <span id="badgeTabCustomers" class="badge-count hidden">0</span>
+                    </button>
+                    <button type="button" id="btn-tab-feedback" class="admin-tab-btn" onclick="switchAdminTab('tab-feedback')">
+                        5. Phản Hồi Khách <span id="badgeTabFeedback" class="badge-count hidden">0</span>
+                    </button>
+                    <button type="button" id="btn-tab-prices" class="admin-tab-btn" onclick="switchAdminTab('tab-prices')">
+                        6. Giá Cày &amp; Cài Đặt
+                    </button>
+                </div>
+
+                <!-- TAB 1: ĐĂNG & QUẢN LÝ ACC -->
+                <div id="tab-acc" class="admin-tab-content admin-two-col">
+                    <form id="adminAddAccForm" class="form-box" onsubmit="handleAdminAddAcc(event)">
+                        <h3 class="boost-name" style="margin-bottom: 12px; color: var(--gold);">Mẫu Đăng Bán Acc Blox Fruits</h3>
+
+                        <div class="form-group">
+                            <label class="form-label" for="newAccTier">Mốc Giá Acc</label>
+                            <select id="newAccTier" class="form-control">
+                                <option value="10000">Acc Blox Fruit 10K</option>
+                                <option value="20000">Acc Blox Fruit 20K</option>
+                                <option value="50000" selected>Acc Blox Fruit 50K</option>
+                                <option value="100000">Acc 100K</option>
+                                <option value="250000">Acc 250K</option>
+                                <option value="500000">Acc 500K</option>
+                                <option value="1000000">Acc 1TR (1.000.000đ)</option>
+                                <option value="2500000">Acc 2TR5 (2.500.000đ)</option>
+                                <option value="5000000">Acc 5TR (5.000.000đ)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="newAccTitle">Tiêu Đề Acc</label>
+                            <input type="text" id="newAccTitle" class="form-control" placeholder="VD: Max Lv + Trái Leopard + Tộc V4..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="newAccDetails">Mô Tả Chi Tiết</label>
+                            <input type="text" id="newAccDetails" class="form-control" placeholder="VD: Melee Godhuman • Trắng thông tin..." required>
+                        </div>
+
+                        <div class="form-row-2 form-group">
+                            <div>
+                                <label class="form-label" for="newAccUser">Tài Khoản Game</label>
+                                <input type="text" id="newAccUser" class="form-control" placeholder="user_roblox" required>
+                            </div>
+                            <div>
+                                <label class="form-label" for="newAccPass">Mật Khẩu Game</label>
+                                <input type="text" id="newAccPass" class="form-control" placeholder="pass_roblox" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-gold" style="width: 100%; padding: 11px;">
+                            ĐĂNG ACC LÊN SHOP KHÁCH
+                        </button>
+                    </form>
+
+                    <div class="form-box">
+                        <h3 class="boost-name" style="margin-bottom: 12px;">Danh Sách Acc Trong Kho</h3>
+                        <div id="adminAccList" class="history-list" style="max-height: 460px;"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: ĐƠN CÀY THUÊ & MUA ACC -->
+                <div id="tab-orders" class="admin-tab-content hidden form-box">
+                    <h3 class="boost-name" style="margin-bottom: 12px; color: var(--cyan);">Danh Sách Đơn Cày Thuê &amp; Mua Acc</h3>
+                    <div id="adminOrdersList" class="history-list" style="max-height: 520px;"></div>
+                </div>
+
+                <!-- TAB 3: DUYỆT THẺ & CHỈNH TOP NẠP -->
+                <div id="tab-cards" class="admin-tab-content hidden admin-two-col">
+                    <div class="form-box">
+                        <h3 class="boost-name" style="margin-bottom: 12px; color: var(--gold);">Thẻ Cào Khách Đang Chờ Duyệt</h3>
+                        <div id="adminCardsList" class="history-list" style="max-height: 460px;"></div>
+                    </div>
+
+                    <div class="form-box">
+                        <h3 class="boost-name" style="margin-bottom: 12px;">Chỉnh Sửa Bảng Top Nạp Tháng 12/2026</h3>
+                        <div id="adminTopNapEditList" class="history-list" style="max-height: 460px;"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: TÀI KHOẢN KHÁCH HÀNG -->
+                <div id="tab-customers" class="admin-tab-content hidden form-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h3 class="boost-name" style="color: var(--emerald);">Tài Khoản Khách Đã Đăng Ký</h3>
+                        <span id="adminTotalCustomersCount" class="pill-tag">0 tài khoản</span>
+                    </div>
+                    <div id="adminCustomersList" class="history-list" style="max-height: 520px;"></div>
+                </div>
+
+                <!-- TAB 5: HỘP THƯ PHẢN HỒI TỪ KHÁCH -->
+                <div id="tab-feedback" class="admin-tab-content hidden form-box">
+                    <h3 class="boost-name" style="margin-bottom: 12px; color: var(--pink);">Phản Hồi Từ Khách Hàng</h3>
+                    <div id="adminFeedbackList" class="history-list" style="max-height: 520px;"></div>
+                </div>
+
+                <!-- TAB 6: CHỈNH GIÁ CÀY THUÊ & CÀI ĐẶT -->
+                <div id="tab-prices" class="admin-tab-content hidden admin-two-col">
+                    <div class="form-box">
+                        <h3 class="boost-name" style="margin-bottom: 12px; color: var(--gold);">Thông Báo &amp; Mật Khẩu Admin</h3>
+                        <div class="form-group">
+                            <label class="form-label" for="adminAnnouncementInput">Thông báo trang chủ</label>
+                            <textarea id="adminAnnouncementInput" rows="3" class="form-control"></textarea>
+                        </div>
+                        <button type="button" class="btn btn-gold" onclick="saveAdminAnnouncement()">Lưu Thông Báo</button>
+
+                        <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;">
+
+                        <div class="form-group">
+                            <label class="form-label" for="newAdminPassInput">Đổi mật khẩu Admin mới</label>
+                            <input type="password" id="newAdminPassInput" class="form-control" placeholder="Nhập mật khẩu mới...">
+                        </div>
+                        <button type="button" class="btn btn-purple" onclick="changeAdminPassword()">Đổi Mật Khẩu Admin</button>
+                    </div>
+
+                    <div class="form-box">
+                        <h3 class="boost-name" style="margin-bottom: 12px;">Chỉnh Giá Nhanh Dịch Vụ Cày Thuê</h3>
+                        <div id="adminServicePriceList" class="history-list" style="max-height: 460px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MODAL ĐĂNG KÝ & ĐĂNG NHẬP KHÁCH HÀNG
+         ===================================================================== -->
+    <div id="customerAuthModal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeModal('customerAuthModal')">&times;</button>
+            <h3 class="section-title" style="justify-content: center; margin-bottom: 4px;">TÀI KHOẢN KHÁCH AHKT</h3>
+            <p class="section-sub" style="text-align: center; margin-bottom: 14px;">
+                Đăng ký hoặc đăng nhập để lưu ví tiền, lịch sử mua acc, nạp thẻ &amp; đơn cày thuê
+            </p>
+
+            <div class="auth-switch">
+                <button type="button" id="authTabLoginBtn" class="btn btn-purple" onclick="switchCustomerAuthTab('login')">
+                    ĐĂNG NHẬP
+                </button>
+                <button type="button" id="authTabRegisterBtn" class="btn btn-dark" onclick="switchCustomerAuthTab('register')">
+                    ĐĂNG KÝ MỚI
+                </button>
+            </div>
+
+            <form id="customerLoginForm" onsubmit="handleCustomerLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="loginUsernameInput">Tên đăng nhập</label>
+                    <input type="text" id="loginUsernameInput" class="form-control" placeholder="Nhập tên tài khoản..." required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="loginPasswordInput">Mật khẩu</label>
+                    <input type="password" id="loginPasswordInput" class="form-control" placeholder="Nhập mật khẩu..." required>
+                </div>
+                <button type="submit" class="btn btn-purple" style="width: 100%; padding: 11px;">
+                    ĐĂNG NHẬP TÀI KHOẢN
+                </button>
+            </form>
+
+            <form id="customerRegisterForm" class="hidden" onsubmit="handleCustomerRegister(event)">
+                <div class="form-group">
+                    <label class="form-label" for="registerUsernameInput">Tên đăng nhập (3-20 ký tự, không dấu/khoảng trắng)</label>
+                    <input type="text" id="registerUsernameInput" class="form-control" minlength="3" maxlength="20" pattern="^[a-zA-Z0-9_.-]+$" placeholder="VD: khach_ahkt26" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="registerPasswordInput">Mật khẩu (tối thiểu 4 ký tự)</label>
+                    <input type="password" id="registerPasswordInput" class="form-control" minlength="4" placeholder="Tạo mật khẩu..." required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="registerConfirmPasswordInput">Xác nhận mật khẩu</label>
+                    <input type="password" id="registerConfirmPasswordInput" class="form-control" minlength="4" placeholder="Nhập lại mật khẩu..." required>
+                </div>
+                <button type="submit" class="btn btn-emerald" style="width: 100%; padding: 11px;">
+                    TẠO TÀI KHOẢN (SỐ DƯ 0Đ)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL ĐĂNG NHẬP ADMIN (ẨN GỢI Ý MẬT KHẨU)
+         ===================================================================== -->
+    <div id="adminLoginModal" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width: 400px;">
+            <button type="button" class="modal-close" onclick="closeModal('adminLoginModal')">&times;</button>
+            <h3 class="section-title" style="justify-content: center; color: var(--gold); margin-bottom: 6px;">
+                ĐĂNG NHẬP CHỦ SHOP
+            </h3>
+            <p class="section-sub" style="text-align: center; margin-bottom: 16px;">
+                Khu vực quản trị riêng của SHOP AHKT
+            </p>
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="adminPassInput">Mật khẩu quản trị</label>
+                    <input type="password" id="adminPassInput" class="form-control" placeholder="Nhập mật khẩu quản trị..." required>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%; padding: 11px;">
+                    VÀO TRANG ADMIN
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL DANH SÁCH ACC THEO MỐC GIÁ
+         ===================================================================== -->
+    <div id="accListModal" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width: 640px;">
+            <button type="button" class="modal-close" onclick="closeModal('accListModal')">&times;</button>
+            <h3 id="accModalTitle" class="section-title" style="color: var(--gold); margin-bottom: 12px;"></h3>
+            <div id="accModalBody" class="history-list" style="max-height: 440px;"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL ĐẶT ĐƠN CÀY THUÊ BLOX FRUITS
+         ===================================================================== -->
+    <div id="boostingModal" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width: 460px;">
+            <button type="button" class="modal-close" onclick="closeModal('boostingModal')">&times;</button>
+            <h3 class="section-title" style="color: var(--cyan); margin-bottom: 6px;">ĐẶT ĐƠN CÀY THUÊ</h3>
+            <p id="boostModalServiceInfo" class="section-sub" style="margin-bottom: 14px; color: #ffffff; font-weight: 700;"></p>
+            <form id="boostingOrderForm" onsubmit="submitBoostingOrder(event)">
+                <div class="form-group">
+                    <label class="form-label" for="boostAccUser">Tài khoản Roblox cần cày</label>
+                    <input type="text" id="boostAccUser" class="form-control" placeholder="Nhập tên tài khoản Roblox..." required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="boostAccPass">Mật khẩu Roblox</label>
+                    <input type="text" id="boostAccPass" class="form-control" placeholder="Nhập mật khẩu Roblox..." required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="boostAccNote">Ghi chú thêm (tùy chọn)</label>
+                    <input type="text" id="boostAccNote" class="form-control" placeholder="VD: Đã mở Sea 2 / Sea 3...">
+                </div>
+                <button type="submit" class="btn btn-cyan" style="width: 100%; padding: 11px;">
+                    XÁC NHẬN ĐẶT CÀY THUÊ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL LỊCH SỬ GIAO DỊCH CỦA KHÁCH
+         ===================================================================== -->
+    <div id="customerHistoryModal" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width: 640px;">
+            <button type="button" class="modal-close" onclick="closeModal('customerHistoryModal')">&times;</button>
+            <h3 class="section-title" style="color: var(--cyan); margin-bottom: 12px;">LỊCH SỬ GIAO DỊCH &amp; VÍ TIỀN</h3>
+            <div id="customerHistoryBody" class="history-list" style="max-height: 460px;"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOAST THÔNG BÁO & FOOTER
+         ===================================================================== -->
+    <div id="toastContainer" class="toast-wrap"></div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <strong style="color: #ffffff;">SHOP AHKT</strong> — Hệ thống Cày Thuê &amp; Bán Acc Blox Fruits
+            </div>
+            <div>
+                Hỗ trợ Zalo: <strong style="color: var(--emerald);">0868.455.143</strong> • Đồng bộ 2 chiều Khách &amp; Admin
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT THUẦN ĐỒNG BỘ 2 CHIỀU KHÁCH <-> ADMIN
+         ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+           1. DỮ LIỆU MẶC ĐỊNH & HẰNG SỐ
+           ------------------------------------------------------------------- */
+        const ACC_TIERS = [
+            { value: 10000, label: "Acc Blox Fruit 10k", shortLabel: "10K", soldPreset: 1480 },
+            { value: 20000, label: "Acc Blox Fruit 20k", shortLabel: "20K", soldPreset: 960 },
+            { value: 50000, label: "Acc Blox Fruit 50k", shortLabel: "50K", soldPreset: 640 },
+            { value: 100000, label: "Acc 100k", shortLabel: "100K", soldPreset: 315 },
+            { value: 250000, label: "Acc 250k", shortLabel: "250K", soldPreset: 120 },
+            { value: 500000, label: "Acc 500k", shortLabel: "500K", soldPreset: 54 },
+            { value: 1000000, label: "Acc 1tr", shortLabel: "1TR", soldPreset: 19 },
+            { value: 2500000, label: "Acc 2tr5", shortLabel: "2TR5", soldPreset: 7 },
+            { value: 5000000, label: "Acc 5tr", shortLabel: "5TR", soldPreset: 3 }
+        ];
+
+        const CARD_TYPES = [
+            { id: "ZING", name: "Thẻ Zing", rate: "Nhận 100% giá trị", cls: "card-g-zing", note: "Ưu tiên nạp thẻ Zing" },
+            { id: "GARENA", name: "Thẻ Garena", rate: "Nhận 100% giá trị", cls: "card-g-garena", note: "Ưu tiên nạp thẻ Garena" },
+            { id: "VIETTEL", name: "Thẻ Viettel", rate: "Duyệt nhanh 24/7", cls: "card-g-viettel", note: "Nhà mạng Viettel" },
+            { id: "MOBIFONE", name: "Thẻ Mobifone", rate: "Duyệt nhanh 24/7", cls: "card-g-mobi", note: "Nhà mạng Mobifone" },
+            { id: "VINAPHONE", name: "Thẻ Vinaphone", rate: "Duyệt nhanh 24/7", cls: "card-g-vina", note: "Nhà mạng Vinaphone" },
+            { id: "OTHER", name: "Thẻ Khác", rate: "Hỗ trợ kiểm tra", cls: "card-g-other", note: "Loại thẻ khác" }
+        ];
+
+        const DEFAULT_BOOSTING_SERVICES = [
+            // Cột 1 (15 mục từ ảnh bảng giá SHOP AHKT)
+            { id: "srv-c1-r1-full-chieu-kiem-melee", name: "FULL CHIÊU KIẾM HOẶC MELEE", req: "Yêu cầu: Đổi Sẵn Sang Kiếm/Melee muốn...", price: 30000, hot: false },
+            { id: "srv-c1-r2-1-gear-toc-v4", name: "1 GEAR TỘC V4", req: "Yêu cầu: Đã đạt cấp + đủ fragments...", price: 40000, hot: true },
+            { id: "srv-c1-r3-5k-f-1", name: "5K F (5000 Fragments)", req: "Yêu cầu: Acc trên cấp 1900...", price: 10000, hot: true },
+            { id: "srv-c1-r4-manh-guong", name: "MẢNH GƯƠNG", req: "Yêu cầu: Acc trên cấp 1500...", price: 30000, hot: false },
+            { id: "srv-c1-r5-cay-full-chieu-sung-trai-1", name: "CÀY FULL CHIÊU SÚNG HOẶC TRÁI", req: "Yêu cầu: Acc trên cấp 1500 + đổi sẵn sa...", price: 40000, hot: false },
+            { id: "srv-c1-r6-up-toc-draco-v1-v3", name: "ÚP TỘC DRACO TỪ V1 LÊN V3", req: "Yêu cầu: Có sẵn Draco V1 + 4.000.000 B...", price: 40000, hot: false },
+            { id: "srv-c1-r7-lay-mo-neo", name: "LẤY MỎ NEO", req: "Yêu cầu: Có sẵn Nam Châm...", price: 40000, hot: false },
+            { id: "srv-c1-r8-danh-rau-den", name: "ĐÁNH RÂU ĐEN", req: "Yêu cầu: Acc trên cấp 700...", price: 40000, hot: false },
+            { id: "srv-c1-r9-1-dai", name: "1 ĐAI", req: "Yêu cầu: Dragon Talon từ 500 Mastery...", price: 40000, hot: true },
+            { id: "srv-c1-r10-tushita", name: "TUSHITA", req: "Yêu cầu: Acc trên cấp + đổi fragments...", price: 50000, hot: true },
+            { id: "srv-c1-r11-5k-f-2", name: "5K F (5000 Fragments)", req: "Yêu cầu: Acc trên cấp 1900...", price: 10000, hot: true },
+            { id: "srv-c1-r12-lay-toc-cyborg-v3", name: "LẤY TỘC CYBORG V3", req: "Yêu cầu: Acc trên cấp + sẵn 10.000 f...", price: 60000, hot: false },
+            { id: "srv-c1-r13-cay-full-chieu-sung-trai-2", name: "CÀY FULL CHIÊU SÚNG HOẶC TRÁI", req: "Yêu cầu: Acc trên cấp 1500 + đổi sẵn sa...", price: 40000, hot: false },
+            { id: "srv-c1-r14-5k-diem-ne-ho-tro-v2-free", name: "5K ĐIỂM NÉ + HỖ TRỢ LẤY V2 FREE", req: "Yêu cầu: Acc trên cấp 1500 + đổi sẵn...", price: 120000, hot: true },
+            { id: "srv-c1-r15-lay-toc-v4-full-gear-az", name: "LẤY TỘC V4 FULL GEAR 5/5 A-Z", req: "Yêu cầu: Acc trên cấp 1500 + đổi sẵn sa...", price: 30000, hot: false },
+
+            // Cột 2 (15 mục từ ảnh bảng giá SHOP AHKT)
+            { id: "srv-c2-r1-cay-lv-2800-len-2650", name: "CÀY TỪ LV 2800 LÊN LV 2650", req: "Yêu cầu: Acc đang ở LV 2800...", price: 30000, hot: false },
+            { id: "srv-c2-r2-gat-can", name: "GẠT CẦN", req: "Yêu cầu: Có mảnh gương + mở admin...", price: 35000, hot: false },
+            { id: "srv-c2-r3-5m-beli", name: "5M BELI", req: "Yêu cầu: Đã reset cấp 1500...", price: 10000, hot: true },
+            { id: "srv-c2-r4-dragon-heart", name: "DRAGON HEART", req: "Yêu cầu: Có sẵn B Bai...", price: 40000, hot: false },
+            { id: "srv-c2-r5-600-mastery-kiem-melee", name: "600 MASTERY KIẾM HOẶC MELEE", req: "Yêu cầu: Acc trên cấp 1500 + đổi sẵn...", price: 40000, hot: false },
+            { id: "srv-c2-r6-2-gear-toc-v4", name: "2 GEAR TỘC V4", req: "Yêu cầu: Đã đạt cấp + đủ 2.000 fragme...", price: 80000, hot: true },
+            { id: "srv-c2-r7-raid-full-chieu-v2-trai-thuong-1", name: "RAID FULL CHIÊU V2 TRÁI THƯỜNG", req: "Yêu cầu: Acc trên cấp 1500 + đổi sẵn...", price: 40000, hot: false },
+            { id: "srv-c2-r8-1k-diem-ne", name: "1K ĐIỂM NÉ", req: "Yêu cầu: Đã đạt cấp + đủ 2.000 fragme...", price: 40000, hot: false },
+            { id: "srv-c2-r9-1-gear-draco", name: "1 GEAR DRACO", req: "Yêu cầu: Đã đạt tìm về Hydra...", price: 50000, hot: false },
+            { id: "srv-c2-r10-danh-admin", name: "ĐÁNH ADMIN", req: "Yêu cầu: Acc trên cấp 1500...", price: 55000, hot: false },
+            { id: "srv-c2-r11-song-kiem", name: "SONG KIẾM", req: "Yêu cầu: Đã đạt tầm về Yama...", price: 50000, hot: false },
+            { id: "srv-c2-r12-dalon-di-earth", name: "DALON DÍ EARTH", req: "Yêu cầu: Acc trên cấp 1500...", price: 40000, hot: false },
+            { id: "srv-c2-r13-fom-mastery-kiem-melee", name: "FOM MASTERY KIẾM HOẶC MELEE", req: "Yêu cầu: Acc trên cấp 1500 + đổi fram...", price: 100000, hot: false },
+            { id: "srv-c2-r14-dino-hood-1", name: "DINO HOOD", req: "Yêu cầu: Có sẵn đại diện...", price: 120000, hot: false },
+            { id: "srv-c2-r15-raid-full-chieu-v2-trai-thuong-2", name: "RAID FULL CHIÊU V2 TRÁI THƯỜNG", req: "Yêu cầu: Acc trên cấp 1500 + đổi fram...", price: 60000, hot: false },
+
+            // Cột 3 (15 mục từ ảnh bảng giá SHOP AHKT)
+            { id: "srv-c3-r1-lay-1-trong-wando-shisui-saddi", name: "LẤY 1 TRONG WANDO, SHISUI, SADDI", req: "Yêu cầu: Ghi rõ kiếm muốn lấy trong P...", price: 45000, hot: false },
+            { id: "srv-c3-r2-1-trung-5-xuong", name: "1 TRỨNG + 5 XƯƠNG", req: "Yêu cầu: Có sẵn B Bai...", price: 45000, hot: false },
+            { id: "srv-c3-r3-cay-lv-2650-len-2800", name: "CÀY TỪ LV 2650 LÊN LV 2800", req: "Yêu cầu: Acc đang ở LV 2650...", price: 60000, hot: true },
+            { id: "srv-c3-r4-1-trong-6-toc-thuong-v1-v3", name: "1 TRONG 6 TỘC THƯỜNG TỪ V1 ĐẾN V3", req: "Yêu cầu: Acc trên cấp 1300 + đổi 2.500...", price: 40000, hot: false },
+            { id: "srv-c3-r5-lay-toc-draco-v1-1", name: "LẤY TỘC DRACO V1", req: "Yêu cầu: Acc có sẵn B Bai...", price: 40000, hot: false },
+            { id: "srv-c3-r6-600-mastery-dragon-heart", name: "600 MASTERY DRAGON HEART", req: "Yêu cầu: Có sẵn kiếm Dragon Heart...", price: 40000, hot: false },
+            { id: "srv-c3-r7-lay-toc-draco-v1-2", name: "LẤY TỘC DRACO V1", req: "Yêu cầu: Acc có sẵn cấp ợt 1000...", price: 40000, hot: false },
+            { id: "srv-c3-r8-full-trial-5-5-1", name: "FULL TRIAL 5/5", req: "Yêu cầu: Đã full gear + đủ 2.000 frag...", price: 30000, hot: false },
+            { id: "srv-c3-r9-lay-haki-v2-1", name: "LẤY HAKI V2", req: "Yêu cầu: Có sẵn 5.000 điểm né...", price: 30000, hot: false },
+            { id: "srv-c3-r10-lay-haki-v2-2", name: "LẤY HAKI V2", req: "Yêu cầu: Có sẵn 5.000 điểm né...", price: 30000, hot: false },
+            { id: "srv-c3-r11-full-trial-5-5-2", name: "FULL TRIAL 5/5", req: "Yêu cầu: Đã đạt kiếm ố Yama...", price: 30000, hot: false },
+            { id: "srv-c3-r12-lay-haki-v2-3", name: "LẤY HAKI V2", req: "Yêu cầu: Có sẵn 5.000 điểm né...", price: 30000, hot: false },
+            { id: "srv-c3-r13-tam-kiem-az", name: "TAM KIẾM A-Z", req: "Yêu cầu: Đã đạt cấp + đủ 10.000 frago...", price: 60000, hot: false },
+            { id: "srv-c3-r14-2-dai", name: "2 ĐAI", req: "Yêu cầu: Dragon Talon trên 500 Mastery...", price: 60000, hot: false },
+            { id: "srv-c3-r15-4-gear-toc-v4", name: "4 GEAR TỘC V4", req: "Yêu cầu: Đã đạt cấp + đủ 10.000 fragn...", price: 70000, hot: false }
+        ];
+
+        function createDefaultState() {
+            return {
+                adminPassword: "@nhk1et15062012",
+                announcement: "Chào mừng đến với SHOP AHKT! Ưu tiên thẻ Zing & Garena • Giá cày thuê: 5K F = 10.000đ, Tushita = 50.000đ, 1 Đai = 40.000đ, 5M Beli = 10.000đ • Zalo: 0868.455.143.",
+                topNap: [
+                    { name: "doo******", amount: 800000 },
+                    { name: "vud******", amount: 680000 },
+                    { name: "cti******", amount: 600200 },
+                    { name: "fw5****", amount: 500000 },
+                    { name: "ttt*******", amount: 500000 }
+                ],
+                customerAccounts: [],
+                tierSoldStats: {
+                    10000: 1480,
+                    20000: 960,
+                    50000: 640,
+                    100000: 315,
+                    250000: 120,
+                    500000: 54,
+                    1000000: 19,
+                    2500000: 7,
+                    5000000: 3
+                },
+                accounts: [],
+                orders: [],
+                topupRequests: [],
+                feedbacks: [
+                    {
+                        id: "FB-1001",
+                        sender: "Khách Hàng Mẫu",
+                        username: "",
+                        topic: "Hỏi về Acc Blox Fruits",
+                        content: "Shop ơi 5K F và 5M Beli hiện giá bao nhiêu vậy?",
+                        reply: "Chào bạn! 5K F giá 10.000đ, Tushita 50.000đ, 1 Đai 40.000đ và 5M Beli giá 10.000đ nhé!",
+                        time: "Hôm nay"
+                    }
+                ],
+                services: JSON.parse(JSON.stringify(DEFAULT_BOOSTING_SERVICES))
+            };
         }
-    });
 
-    pipes = pipes.filter(p => p.x + 80 > 0);
+        let sharedState = createDefaultState();
+        let sessionId = localStorage.getItem("ahkt_session_id");
+        if (!sessionId) {
+            sessionId = "KH-" + Math.floor(10000 + Math.random() * 90000);
+            localStorage.setItem("ahkt_session_id", sessionId);
+        }
 
-    // chạm đất / trần
-    if (bird.y > canvas.height - 10 || bird.y < 0) {
-        endGame();
-    }
-}
+        let loggedInCustomerUsername = localStorage.getItem("ahkt_logged_customer") || "";
+        let guestWallet = parseInt(localStorage.getItem("ahkt_wallet_" + sessionId) || "0", 10) || 0;
+        let selectedCardType = "ZING";
+        let selectedAccFilter = "ALL";
+        let boostFilterMode = "all";
+        let activeCustomerView = "shop";
+        let currentSelectedBoost = null;
+        let isAdminLoggedIn = false;
 
-// SKY
-function drawSky() {
-    let grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    grad.addColorStop(0, "#6ec6ff");
-    grad.addColorStop(1, "#dff6ff");
+        function switchCustomerPage(viewName) {
+            activeCustomerView = viewName === "boosting" ? "boosting" : "shop";
+            if (!isAdminLoggedIn) {
+                document.getElementById("customerStorefront").classList.toggle("hidden", activeCustomerView !== "shop");
+                document.getElementById("boostingPageView").classList.toggle("hidden", activeCustomerView !== "boosting");
+            }
+            const navBoostBtn = document.getElementById("navBoostingPageBtn");
+            if (navBoostBtn) {
+                navBoostBtn.classList.toggle("active-view", activeCustomerView === "boosting");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
 
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-}
+        function renderServiceArtwork(srv) {
+            const key = String((srv && (srv.id + " " + srv.name)) || "").toLowerCase();
+            if (key.includes("5kf") || key.includes("fragment")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+                        <polygon points="24,5 39,24 24,43 9,24" fill="#a855f7" stroke="#f3e8ff" stroke-width="2" />
+                        <polygon points="24,13 32,24 24,35 16,24" fill="#facc15" opacity="0.9" />
+                    </svg>
+                `;
+            }
+            if (key.includes("tushita") || key.includes("cdk") || key.includes("kiếm") || key.includes("tam kiếm")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+                        <line x1="11" y1="37" x2="36" y2="12" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
+                        <line x1="27" y1="15" x2="38" y2="10" stroke="#f87171" stroke-width="3" stroke-linecap="round" />
+                        <line x1="14" y1="28" x2="20" y2="34" stroke="#facc15" stroke-width="3.5" stroke-linecap="round" />
+                        <circle cx="37" cy="11" r="4" fill="#c084fc" />
+                    </svg>
+                `;
+            }
+            if (key.includes("beli")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+                        <rect x="8" y="13" width="32" height="22" rx="5" fill="#059669" stroke="#a7f3d0" stroke-width="2" />
+                        <circle cx="24" cy="24" r="6" fill="#facc15" />
+                        <text x="24" y="27" text-anchor="middle" font-size="8" font-weight="900" fill="#14532d">B</text>
+                    </svg>
+                `;
+            }
+            if (key.includes("đai") || key.includes("belt")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+                        <rect x="7" y="18" width="34" height="9" rx="4" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.5" />
+                        <path d="M21 27 L15 39 L21 37 L25 27 Z" fill="#f472b6" />
+                        <path d="M27 27 L33 39 L27 37 L23 27 Z" fill="#db2777" />
+                        <rect x="20" y="17" width="8" height="11" rx="2" fill="#facc15" />
+                    </svg>
+                `;
+            }
+            if (key.includes("v4") || key.includes("gear") || key.includes("tộc")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+                        <circle cx="24" cy="24" r="11" fill="none" stroke="#c084fc" stroke-width="4" stroke-dasharray="5 3" />
+                        <circle cx="24" cy="24" r="5" fill="#facc15" />
+                    </svg>
+                `;
+            }
+            if (key.includes("godhuman") || key.includes("mastery") || key.includes("lvl") || key.includes("level")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+                        <path d="M24 7 L38 13 V25 C38 34 31 40 24 43 C17 40 10 34 10 25 V13 Z" fill="#2563eb" stroke="#93c5fd" stroke-width="2" />
+                        <path d="M18 25 L22 29 L31 19" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                `;
+            }
+            return `
+                <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+                    <path d="M25 6 L13 26 H23 L21 42 L35 21 H25 Z" fill="#facc15" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+            `;
+        }
 
-// BIRD
-function drawBird() {
-    ctx.fillStyle = "yellow";
-    ctx.beginPath();
-    ctx.arc(bird.x, bird.y, 12, 0, Math.PI * 2);
-    ctx.fill();
-}
+        const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("ahkt_shop_channel") : null;
 
-// BOOKS
-function drawBooks() {
-    ctx.fillStyle = "#8B4513";
+        function escapeHtml(value) {
+            return String(value == null ? "" : value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
 
-    pipes.forEach(p => {
-        ctx.fillRect(p.x, 0, 80, p.top);
-        ctx.fillRect(p.x, p.bottom, 80, canvas.height);
-    });
-}
+        function formatMoney(num) {
+            const n = Number(num || 0);
+            return n.toLocaleString("vi-VN") + "đ";
+        }
 
-// DRAW
-function draw() {
-    drawSky();
-    drawBooks();
-    drawBird();
+        function formatTopDisplayName(rawName) {
+            const clean = String(rawName || "khach").trim();
+            if (clean.length <= 3) return clean + "***";
+            return clean.slice(0, 3) + "******";
+        }
 
-    ctx.fillStyle = "black";
-    ctx.font = "30px Arial";
-    ctx.fillText("Áp lực: " + score, 20, 40);
-}
+        function showToast(message, type = "info") {
+            const wrap = document.getElementById("toastContainer");
+            const el = document.createElement("div");
+            el.className = "toast-msg " + (type === "success" ? "success" : (type === "error" ? "error" : ""));
+            el.textContent = message;
+            wrap.appendChild(el);
+            setTimeout(() => {
+                if (el.parentNode) el.parentNode.removeChild(el);
+            }, 3600);
+        }
 
-// LOOP
-function loop() {
-    update();
-    draw();
-    requestAnimationFrame(loop);
-}
-loop();
+        function normalizeState(raw) {
+            const base = createDefaultState();
+            if (!raw || typeof raw !== "object") return base;
+            const rawSoldStats = raw.tierSoldStats && typeof raw.tierSoldStats === "object" ? raw.tierSoldStats : {};
+            const normalizedSoldStats = {};
+            ACC_TIERS.forEach(t => {
+                const v = Number(rawSoldStats[t.value]);
+                normalizedSoldStats[t.value] = !isNaN(v) && v >= 0 ? v : t.soldPreset;
+            });
+            const rawServices = Array.isArray(raw.services) ? raw.services : [];
+            const mergedServices = base.services.map(defSrv => {
+                const match = rawServices.find(s => s && s.id === defSrv.id);
+                if (!match) return defSrv;
+                const lowerName = String(defSrv.name).toLowerCase();
+                let finalPrice = Number(match.price);
+                if (isNaN(finalPrice) || finalPrice < 0) finalPrice = defSrv.price;
+                if (lowerName.includes("5k f")) finalPrice = 10000;
+                else if (lowerName === "tushita") finalPrice = 50000;
+                else if (lowerName === "1 đai") finalPrice = 40000;
+                else if (lowerName.includes("5m beli")) finalPrice = 10000;
+                return {
+                    ...defSrv,
+                    name: match.name || defSrv.name,
+                    req: match.req || defSrv.req,
+                    price: finalPrice,
+                    hot: typeof match.hot === "boolean" ? match.hot : defSrv.hot
+                };
+            });
+            const customExtra = rawServices.filter(s => s && s.id && !base.services.some(d => d.id === s.id));
+            return {
+                adminPassword: raw.adminPassword || base.adminPassword,
+                announcement: raw.announcement || base.announcement,
+                topNap: Array.isArray(raw.topNap) && raw.topNap.length ? raw.topNap : base.topNap,
+                customerAccounts: Array.isArray(raw.customerAccounts) ? raw.customerAccounts : [],
+                tierSoldStats: normalizedSoldStats,
+                accounts: Array.isArray(raw.accounts) ? raw.accounts : base.accounts,
+                orders: Array.isArray(raw.orders) ? raw.orders : [],
+                topupRequests: Array.isArray(raw.topupRequests) ? raw.topupRequests : [],
+                feedbacks: Array.isArray(raw.feedbacks) ? raw.feedbacks : base.feedbacks,
+                services: [...mergedServices, ...customExtra]
+            };
+        }
+        function renderServiceArtwork(srv) {
+            const key = String((srv && (srv.id + " " + srv.name)) || "").toLowerCase();
+            if (key.includes("5kf") || key.includes("5k f") || key.includes("fragment") || key.includes("frag")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+                        <polygon points="24,4 40,24 24,44 8,24" fill="#9333ea" stroke="#f3e8ff" stroke-width="2" />
+                        <polygon points="24,12 33,24 24,36 15,24" fill="#facc15" />
+                        <circle cx="24" cy="24" r="4" fill="#ffffff" />
+                    </svg>
+                `;
+            }
+            if (key.includes("tushita") || key.includes("wando") || key.includes("shisui") || key.includes("saddi") || key.includes("song kiếm") || key.includes("tam kiếm") || key.includes("kiếm") || key.includes("dragon heart")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+                        <line x1="10" y1="38" x2="37" y2="11" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+                        <line x1="27" y1="14" x2="39" y2="9" stroke="#f472b6" stroke-width="3" stroke-linecap="round" />
+                        <line x1="13" y1="28" x2="20" y2="35" stroke="#facc15" stroke-width="3.5" stroke-linecap="round" />
+                        <circle cx="38" cy="10" r="4.5" fill="#c084fc" />
+                    </svg>
+                `;
+            }
+            if (key.includes("beli")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+                        <rect x="7" y="12" width="34" height="24" rx="6" fill="#059669" stroke="#a7f3d0" stroke-width="2" />
+                        <circle cx="24" cy="24" r="7" fill="#facc15" />
+                        <text x="24" y="27" text-anchor="middle" font-size="9" font-weight="900" fill="#064e3b">B</text>
+                    </svg>
+                `;
+            }
+            if (key.includes("đai") || key.includes("mỏ neo") || key.includes("gạt cần") || key.includes("dino hood")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+                        <rect x="7" y="17" width="34" height="10" rx="4" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.5" />
+                        <path d="M20 27 L14 40 L21 37 L25 27 Z" fill="#f472b6" />
+                        <path d="M28 27 L34 40 L27 37 L23 27 Z" fill="#c026d3" />
+                        <rect x="19" y="16" width="10" height="12" rx="2" fill="#facc15" />
+                    </svg>
+                `;
+            }
+            if (key.includes("v4") || key.includes("gear") || key.includes("tộc") || key.includes("draco") || key.includes("cyborg") || key.includes("trial") || key.includes("haki")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+                        <circle cx="24" cy="24" r="13" fill="rgba(147,51,234,0.25)" stroke="#c084fc" stroke-width="3.5" stroke-dasharray="5 3" />
+                        <circle cx="24" cy="24" r="6" fill="#facc15" />
+                    </svg>
+                `;
+            }
+            if (key.includes("lv") || key.includes("mastery") || key.includes("điểm né") || key.includes("raid") || key.includes("râu đen") || key.includes("admin") || key.includes("trứng")) {
+                return `
+                    <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+                        <path d="M24 6 L39 12 V25 C39 35 31 41 24 44 C17 41 9 35 9 25 V12 Z" fill="#7e22ce" stroke="#e9d5ff" stroke-width="2" />
+                        <path d="M17 24 L22 29 L31 18" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                `;
+            }
+            return `
+                <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+                    <path d="M25 5 L12 26 H23 L20 43 L36 21 H25 Z" fill="#facc15" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+            `;
+        }
 
-// GAME OVER
-function endGame() {
-    gameRunning = false;
-    document.getElementById("gameOver").style.display = "flex";
-}
+        function renderAccountTierArtwork(tierValue) {
+            const val = Number(tierValue || 0);
+            if (val <= 50000) {
+                return `
+                    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                        <path d="M16 5 L25 9 V17 C25 22.5 21 26.2 16 28 C11 26.2 7 22.5 7 17 V9 Z" fill="none" stroke="#c084fc" stroke-width="2" />
+                        <path d="M11 14 L13.5 17.5 L16 13 L18.5 17.5 L21 14 L20 20.5 H12 Z" fill="#facc15" />
+                    </svg>
+                `;
+            }
+            if (val <= 250000) {
+                return `
+                    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                        <polygon points="16,4 27,10 27,22 16,28 5,22 5,10" fill="none" stroke="#c084fc" stroke-width="2" />
+                        <path d="M11 14 L13.5 17.5 L16 13 L18.5 17.5 L21 14 L20 20.5 H12 Z" fill="#facc15" />
+                    </svg>
+                `;
+            }
+            return `
+                <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                    <path d="M6 11 L11 18 L16 8 L21 18 L26 11 L24 23 H8 Z" fill="#facc15" />
+                    <circle cx="24" cy="23" r="3" fill="#e879f9" />
+                </svg>
+            `;
+        }
 
-// RESTART
-function restartGame() {
-    bird = { x: 100, y: canvas.height * 0.6, vy: 0 };
-    pipes = [];
-    score = 0;
-    pipeTimer = 0;
-    document.getElementById("gameOver").style.display = "none";
-    gameRunning = true;
-}
+        function getAccountTierProfile(tierValue) {
+            const val = Number(tierValue || 0);
+            const profiles = {
+                10000: { code: "ACC-1001", title: "Acc Blox Fruit 10K - Trái Random + Lv Cao", desc: "Tài khoản trắng thông tin • Vào game chiến ngay", stat3: "10.000đ" },
+                20000: { code: "ACC-2001", title: "Acc Blox Fruit 20K - Có Trái Ngon + Beli", desc: "Trắng thông tin • Phù hợp cày tiếp", stat3: "20.000đ" },
+                50000: { code: "ACC-5001", title: "Acc Blox Fruit 50K - Trái Mạnh + Võ Xịn", desc: "Trắng thông tin • Sẵn sàng farm boss", stat3: "50.000đ" },
+                100000: { code: "ACC-100K", title: "Acc 100K - Max Lv + Trái Mythical + Kiếm", desc: "Trắng thông tin • Đầy đủ kỹ năng", stat3: "100.000đ" },
+                250000: { code: "ACC-250K", title: "Acc 250K - Tộc V4 + Song Kiếm + Trái Vip", desc: "Trắng thông tin • Hàng tuyển chọn SHOP AHKT", stat3: "250.000đ" },
+                500000: { code: "ACC-500K", title: "Acc 500K - Full Gear Tộc V4 + Nhiều Trái Vip", desc: "Trắng thông tin • Acc xịn chiến PVP", stat3: "500.000đ" },
+                1000000: { code: "ACC-1TR", title: "Acc 1TR - Siêu Phẩm Max Đồ + Tộc V4 Full", desc: "Trắng thông tin • VIP nhất phân khúc 1TR", stat3: "1.000.000đ" },
+                2500000: { code: "ACC-2TR5", title: "Acc 2TR5 - Siêu VIP Full Đồ + Tộc V4", desc: "Trắng thông tin • Hàng cao cấp SHOP AHKT", stat3: "2.500.000đ" },
+                5000000: { code: "ACC-5TR", title: "Acc 5TR - Trùm Cuối Full Đồ + Tộc V4", desc: "Trắng thông tin • Đẳng cấp nhất SHOP AHKT", stat3: "5.000.000đ" }
+            };
+            return profiles[val] || {
+                code: "ACC-VIP",
+                title: "Acc Blox Fruits " + formatMoney(val),
+                desc: "Trắng thông tin • Giao acc tức thì",
+                stat3: formatMoney(val)
+            };
+        }
 
-// MENU
-function goMenu() {
-    document.getElementById("gameOver").style.display = "none";
-    document.getElementById("menu").style.display = "flex";
-    gameRunning = false;
-}
-</script>
+        function loadInitialState() {
+            try {
+                const raw = localStorage.getItem("ahkt_shared_state");
+                if (raw) {
+                    sharedState = normalizeState(JSON.parse(raw));
+                } else {
+                    sharedState = createDefaultState();
+                }
+            } catch (err) {
+                sharedState = createDefaultState();
+            }
+            syncCustomerWalletFromApprovedCards(false);
+            renderAllUI();
+        }
 
+        function pushSharedState() {
+            sharedState = normalizeState(sharedState);
+            try {
+                localStorage.setItem("ahkt_shared_state", JSON.stringify(sharedState));
+            } catch (err) {
+                // Bỏ qua nếu bộ nhớ đầy
+            }
+            if (bc) {
+                try {
+                    bc.postMessage({ type: "STATE_UPDATED", payload: sharedState });
+                } catch (err) {
+                    // Bỏ qua
+                }
+            }
+            renderAllUI();
+        }
+
+        window.addEventListener("storage", (e) => {
+            if (e.key === "ahkt_shared_state" && e.newValue) {
+                try {
+                    sharedState = normalizeState(JSON.parse(e.newValue));
+                    syncCustomerWalletFromApprovedCards(true);
+                    renderAllUI();
+                } catch (err) {
+                    // Bỏ qua
+                }
+            }
+        });
+
+        if (bc) {
+            bc.onmessage = (event) => {
+                if (event.data && event.data.type === "STATE_UPDATED" && event.data.payload) {
+                    sharedState = normalizeState(event.data.payload);
+                    syncCustomerWalletFromApprovedCards(true);
+                    renderAllUI();
+                }
+            };
+        }
+
+        /* -------------------------------------------------------------------
+           3. TÀI KHOẢN KHÁCH HÀNG (ĐĂNG KÝ, ĐĂNG NHẬP, VÍ TIỀN)
+           ------------------------------------------------------------------- */
+        function getCurrentCustomerAccount() {
+            if (!loggedInCustomerUsername) return null;
+            return sharedState.customerAccounts.find(
+                acc => acc.username.toLowerCase() === loggedInCustomerUsername.toLowerCase()
+            ) || null;
+        }
+
+        function getActiveWalletAmount() {
+            const acc = getCurrentCustomerAccount();
+            if (acc) return Number(acc.balance || 0);
+            return guestWallet;
+        }
+
+        function adjustActiveWallet(delta) {
+            const acc = getCurrentCustomerAccount();
+            if (acc) {
+                acc.balance = Math.max(0, Number(acc.balance || 0) + Number(delta));
+                guestWallet = acc.balance;
+                localStorage.setItem("ahkt_wallet_" + sessionId, String(guestWallet));
+                pushSharedState();
+            } else {
+                guestWallet = Math.max(0, guestWallet + Number(delta));
+                localStorage.setItem("ahkt_wallet_" + sessionId, String(guestWallet));
+                renderAllUI();
+            }
+        }
+
+        function syncCustomerWalletFromApprovedCards(notifyUser) {
+            let changed = false;
+            const currentAcc = getCurrentCustomerAccount();
+            sharedState.topupRequests.forEach(req => {
+                const matchUser =
+                    (currentAcc && req.username && req.username.toLowerCase() === currentAcc.username.toLowerCase()) ||
+                    (!req.username && req.sessionId === sessionId);
+                if (matchUser && req.status === "approved" && !req.claimedByClient) {
+                    if (currentAcc) {
+                        currentAcc.balance = Number(currentAcc.balance || 0) + Number(req.amount || 0);
+                        guestWallet = currentAcc.balance;
+                    } else {
+                        guestWallet += Number(req.amount || 0);
+                    }
+                    localStorage.setItem("ahkt_wallet_" + sessionId, String(guestWallet));
+                    req.claimedByClient = true;
+                    changed = true;
+                    if (notifyUser) {
+                        showToast("Thẻ " + req.type + " " + formatMoney(req.amount) + " đã được duyệt và cộng vào ví!", "success");
+                    }
+                }
+            });
+            if (changed) {
+                pushSharedState();
+            }
+        }
+
+        function requireCustomerLogin(actionLabel) {
+            if (getCurrentCustomerAccount()) return true;
+            showToast("Vui lòng đăng nhập hoặc đăng ký tài khoản khách để " + actionLabel + "!", "info");
+            openCustomerAuthModal("login");
+            return false;
+        }
+
+        function openCustomerAuthModal(mode = "login") {
+            switchCustomerAuthTab(mode);
+            document.getElementById("customerAuthModal").classList.remove("hidden");
+        }
+
+        function switchCustomerAuthTab(mode) {
+            const loginBtn = document.getElementById("authTabLoginBtn");
+            const regBtn = document.getElementById("authTabRegisterBtn");
+            const loginForm = document.getElementById("customerLoginForm");
+            const regForm = document.getElementById("customerRegisterForm");
+
+            if (mode === "register") {
+                regBtn.className = "btn btn-emerald";
+                loginBtn.className = "btn btn-dark";
+                regForm.classList.remove("hidden");
+                loginForm.classList.add("hidden");
+            } else {
+                loginBtn.className = "btn btn-purple";
+                regBtn.className = "btn btn-dark";
+                loginForm.classList.remove("hidden");
+                regForm.classList.add("hidden");
+            }
+        }
+
+        function handleCustomerRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById("registerUsernameInput").value.trim();
+            const password = document.getElementById("registerPasswordInput").value;
+            const confirmPassword = document.getElementById("registerConfirmPasswordInput").value;
+
+            if (password !== confirmPassword) {
+                showToast("Mật khẩu xác nhận không khớp!", "error");
+                return;
+            }
+
+            const exists = sharedState.customerAccounts.some(
+                a => a.username.toLowerCase() === username.toLowerCase()
+            );
+            if (exists) {
+                showToast("Tên đăng nhập này đã có người sử dụng!", "error");
+                return;
+            }
+
+            const newAcc = {
+                id: "USR-" + Math.floor(10000 + Math.random() * 90000),
+                username,
+                password,
+                balance: 0,
+                createdAt: new Date().toLocaleString("vi-VN")
+            };
+
+            sharedState.customerAccounts.unshift(newAcc);
+            loggedInCustomerUsername = newAcc.username;
+            guestWallet = 0;
+            localStorage.setItem("ahkt_logged_customer", loggedInCustomerUsername);
+            localStorage.setItem("ahkt_wallet_" + sessionId, "0");
+
+            e.target.reset();
+            closeModal("customerAuthModal");
+            showToast("Đăng ký thành công tài khoản " + newAcc.username + "!", "success");
+            pushSharedState();
+        }
+
+        function handleCustomerLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById("loginUsernameInput").value.trim();
+            const password = document.getElementById("loginPasswordInput").value;
+
+            const found = sharedState.customerAccounts.find(
+                a => a.username.toLowerCase() === username.toLowerCase() && a.password === password
+            );
+
+            if (!found) {
+                showToast("Sai tên đăng nhập hoặc mật khẩu khách hàng!", "error");
+                return;
+            }
+
+            loggedInCustomerUsername = found.username;
+            guestWallet = Number(found.balance || 0);
+            localStorage.setItem("ahkt_logged_customer", loggedInCustomerUsername);
+            localStorage.setItem("ahkt_wallet_" + sessionId, String(guestWallet));
+
+            e.target.reset();
+            closeModal("customerAuthModal");
+            showToast("Chào mừng " + found.username + " đến với SHOP AHKT!", "success");
+            pushSharedState();
+        }
+
+        function logoutCustomerAccount() {
+            loggedInCustomerUsername = "";
+            localStorage.removeItem("ahkt_logged_customer");
+            showToast("Đã đăng xuất tài khoản khách.", "info");
+            renderAllUI();
+        }
+
+        /* -------------------------------------------------------------------
+           4. RENDER GIAO DIỆN KHÁCH HÀNG
+           ------------------------------------------------------------------- */
+        function renderAllUI() {
+            const activeAcc = getCurrentCustomerAccount();
+            const guestBtn = document.getElementById("authGuestBtn");
+            const userPanel = document.getElementById("authUserPanel");
+            const topupLabel = document.getElementById("topupAccountLabel");
+            const playerInput = document.getElementById("topupPlayerName");
+
+            if (activeAcc) {
+                guestWallet = Number(activeAcc.balance || 0);
+                guestBtn.classList.add("hidden");
+                userPanel.classList.remove("hidden");
+                userPanel.style.display = "inline-flex";
+                document.getElementById("customerUsernameDisplay").textContent = activeAcc.username;
+                document.getElementById("customerWalletDisplay").textContent = formatMoney(guestWallet);
+                topupLabel.innerHTML = 'Đang nạp cho tài khoản: <strong style="color: var(--emerald);">' + escapeHtml(activeAcc.username) + '</strong>';
+                if (playerInput && !playerInput.value) {
+                    playerInput.value = activeAcc.username;
+                }
+            } else {
+                guestBtn.classList.remove("hidden");
+                userPanel.classList.add("hidden");
+                userPanel.style.display = "none";
+                document.getElementById("customerWalletDisplay").textContent = formatMoney(guestWallet);
+                topupLabel.innerHTML = 'Đang nạp cho tài khoản: <strong style="color: var(--gold);">Chưa đăng nhập</strong>';
+            }
+
+            if (!isAdminLoggedIn) {
+                document.getElementById("customerStorefront").classList.toggle("hidden", activeCustomerView !== "shop");
+                document.getElementById("boostingPageView").classList.toggle("hidden", activeCustomerView !== "boosting");
+            }
+            const navBoostBtn = document.getElementById("navBoostingPageBtn");
+            if (navBoostBtn) {
+                navBoostBtn.classList.toggle("active-view", activeCustomerView === "boosting");
+            }
+
+            document.getElementById("shopAnnouncementText").textContent = sharedState.announcement;
+
+            const myAccs = sharedState.accounts.filter(a => a.sold && (
+                (activeAcc && a.buyerUsername && a.buyerUsername.toLowerCase() === activeAcc.username.toLowerCase()) ||
+                (!activeAcc && a.buyerSession === sessionId)
+            ));
+            const myOrders = sharedState.orders.filter(o => (
+                (activeAcc && o.username && o.username.toLowerCase() === activeAcc.username.toLowerCase()) ||
+                (!activeAcc && o.sessionId === sessionId)
+            ));
+            const histBadge = document.getElementById("customerHistoryBadge");
+            const histCount = myAccs.length + myOrders.length;
+            if (histCount > 0) {
+                histBadge.textContent = String(histCount);
+                histBadge.classList.remove("hidden");
+            } else {
+                histBadge.classList.add("hidden");
+            }
+
+            renderTopNap();
+            renderCardTypes();
+            renderCustomerRecentTopups();
+            renderAccSection();
+            filterServices();
+            renderCustomerFeedbacks();
+
+            if (isAdminLoggedIn) {
+                renderAdminDashboard();
+            }
+        }
+
+        function renderTopNap() {
+            const box = document.getElementById("topNapList");
+            const sorted = [...sharedState.topNap].sort((a, b) => Number(b.amount || 0) - Number(a.amount || 0)).slice(0, 5);
+            const medals = ["TOP 1 • VÔ ĐỊCH", "TOP 2 • Á QUÂN", "TOP 3 • HẠNG BA", "TOP 4", "TOP 5"];
+
+            box.innerHTML = sorted.map((item, idx) => {
+                const rankClass = idx < 3 ? " rank-" + (idx + 1) : "";
+                return `
+                    <div class="top-item${rankClass}">
+                        <span class="top-rank">${escapeHtml(medals[idx] || ("TOP " + (idx + 1)))}</span>
+                        <span class="top-name">${escapeHtml(item.name)}</span>
+                        <span class="top-amount">+${formatMoney(item.amount)}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderCardTypes() {
+            const grid = document.getElementById("cardTypesGrid");
+            grid.innerHTML = CARD_TYPES.map(card => {
+                const activeCls = selectedCardType === card.id ? " active" : "";
+                return `
+                    <button type="button" class="card-visual-btn${activeCls}" onclick="selectCardType('${escapeHtml(card.id)}')">
+                        <div class="card-graphic ${escapeHtml(card.cls)}">
+                            <div class="card-g-top">
+                                <span>${escapeHtml(card.name)}</span>
+                                <span class="card-g-chip"></span>
+                            </div>
+                            <div class="card-g-bot">${escapeHtml(card.note)}</div>
+                        </div>
+                        <div class="card-meta-name">${escapeHtml(card.name)}</div>
+                        <div class="card-meta-rate">${escapeHtml(card.rate)}</div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCardType(typeId) {
+            selectedCardType = typeId;
+            renderCardTypes();
+        }
+
+        function renderCustomerRecentTopups() {
+            const box = document.getElementById("customerRecentTopups");
+            const activeAcc = getCurrentCustomerAccount();
+            const list = sharedState.topupRequests.filter(r =>
+                (activeAcc && r.username && r.username.toLowerCase() === activeAcc.username.toLowerCase()) ||
+                (!activeAcc && r.sessionId === sessionId)
+            );
+
+            if (!list.length) {
+                box.innerHTML = '<div class="section-sub">Chưa có thẻ nạp nào được gửi.</div>';
+                return;
+            }
+
+            box.innerHTML = list.map(c => {
+                const stCls = c.status === "approved" ? "st-approved" : (c.status === "rejected" ? "st-rejected" : "st-pending");
+                const stText = c.status === "approved" ? "Đã duyệt (+tiền)" : (c.status === "rejected" ? "Thẻ sai" : "Chờ duyệt");
+                return `
+                    <div class="history-row">
+                        <div>
+                            <strong>${escapeHtml(c.type)} - ${formatMoney(c.amount)}</strong>
+                            <span class="section-sub"> • Seri: ${escapeHtml(c.serial)}</span>
+                        </div>
+                        <span class="status-chip ${stCls}">${stText}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function handleCustomerTopup(e) {
+            e.preventDefault();
+            if (!requireCustomerLogin("nạp thẻ vào ví")) return;
+
+            const activeAcc = getCurrentCustomerAccount();
+            const playerName = document.getElementById("topupPlayerName").value.trim() || activeAcc.username;
+            const amount = parseInt(document.getElementById("cardAmount").value, 10);
+            const serial = document.getElementById("cardSerial").value.trim();
+            const pin = document.getElementById("cardPin").value.trim();
+
+            if (!serial || !pin) {
+                showToast("Vui lòng nhập đầy đủ Seri và Mã thẻ!", "error");
+                return;
+            }
+
+            sharedState.topupRequests.unshift({
+                id: "THE-" + Math.floor(1000 + Math.random() * 9000),
+                sessionId,
+                username: activeAcc.username,
+                playerName,
+                topDisplayName: formatTopDisplayName(playerName),
+                type: selectedCardType,
+                amount,
+                serial,
+                pin,
+                status: "pending",
+                claimedByClient: false,
+                time: new Date().toLocaleTimeString("vi-VN")
+            });
+
+            document.getElementById("cardSerial").value = "";
+            document.getElementById("cardPin").value = "";
+            showToast("Đã gửi thẻ " + selectedCardType + " " + formatMoney(amount) + " cho Admin duyệt!", "success");
+            pushSharedState();
+        }
+
+        /* -------------------------------------------------------------------
+           5. DANH MỤC ACC BLOX FRUITS (10K -> 1TR)
+           ------------------------------------------------------------------- */
+        function renderAccSection() {
+            const overviewGrid = document.getElementById("tierOverviewGrid");
+            const filterBar = document.getElementById("accFilterBar");
+            const listGrid = document.getElementById("accListGrid");
+
+            overviewGrid.innerHTML = ACC_TIERS.map(t => {
+                const availCount = sharedState.accounts.filter(a => !a.sold && Number(a.tier) === t.value).length;
+                const soldCount = Number((sharedState.tierSoldStats && sharedState.tierSoldStats[t.value]) || t.soldPreset || 0);
+                return `
+                    <button type="button" class="tier-box" onclick="openAccTierModal(${t.value})">
+                        <div class="tier-emblem-ring">${renderAccountTierArtwork(t.value)}</div>
+                        <div class="tier-price">${escapeHtml(t.shortLabel)}</div>
+                        <div class="tier-label">${escapeHtml(t.label)}</div>
+                        <span class="tier-game-pill">Blox Fruits</span>
+                        <div class="tier-sold">Đã bán: ${soldCount.toLocaleString("vi-VN")}</div>
+                        <div class="tier-stock">Còn lại: ${availCount}</div>
+                    </button>
+                `;
+            }).join("");
+
+            const filterButtons = [
+                `<button type="button" class="filter-btn${selectedAccFilter === "ALL" ? " active" : ""}" onclick="setAccFilter('ALL')">Tất cả mốc giá</button>`,
+                ...ACC_TIERS.map(t => `
+                    <button type="button" class="filter-btn${selectedAccFilter === String(t.value) ? " active" : ""}" onclick="setAccFilter('${t.value}')">
+                        ${escapeHtml(t.label)}
+                    </button>
+                `)
+            ];
+            filterBar.innerHTML = filterButtons.join("");
+
+            const activeTiers = ACC_TIERS.filter(t => selectedAccFilter === "ALL" || Number(selectedAccFilter) === t.value);
+
+            listGrid.innerHTML = activeTiers.map(t => {
+                const prof = getAccountTierProfile(t.value);
+                const availList = sharedState.accounts.filter(a => !a.sold && Number(a.tier) === t.value);
+                const soldCount = Number((sharedState.tierSoldStats && sharedState.tierSoldStats[t.value]) || t.soldPreset || 0);
+                const remCount = availList.length;
+                const firstLiveAcc = availList[0] || null;
+                const cardCode = firstLiveAcc ? firstLiveAcc.id : prof.code;
+                const cardTitle = firstLiveAcc ? firstLiveAcc.title : prof.title;
+                const cardDesc = firstLiveAcc ? firstLiveAcc.details : prof.desc;
+
+                return `
+                    <div class="acc-showcase-card">
+                        <div>
+                            <div class="acc-showcase-top">
+                                <span class="acc-code-pill">${escapeHtml(cardCode)}</span>
+                                <span class="acc-showcase-price">${formatMoney(t.value)}</span>
+                            </div>
+
+                            <div class="acc-showcase-banner" style="margin-top: 10px;">
+                                <div class="acc-showcase-icon">${renderAccountTierArtwork(t.value)}</div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div class="acc-badges-row">
+                                        <span class="acc-mini-tag gold">Blox Fruits</span>
+                                        <span class="acc-mini-tag">Blox Fruits</span>
+                                    </div>
+                                    <div class="acc-showcase-title">${escapeHtml(cardTitle)}</div>
+                                </div>
+                            </div>
+
+                            <div class="acc-showcase-sub" style="margin-top: 8px;">${escapeHtml(cardDesc)}</div>
+
+                            <div class="acc-stock-meta">
+                                <span class="acc-sold-pill">Đã bán: ${soldCount.toLocaleString("vi-VN")}</span>
+                                <span class="acc-rem-pill">Còn lại: ${remCount}</span>
+                            </div>
+
+                            <div class="acc-showcase-stats" style="margin-top: 10px;">
+                                <div class="acc-showcase-stat">Trắng TT</div>
+                                <div class="acc-showcase-stat">Chất lượng</div>
+                                <div class="acc-showcase-stat">${escapeHtml(prof.stat3)}</div>
+                            </div>
+                        </div>
+
+                        <div class="acc-showcase-foot">
+                            <span class="acc-showcase-sub">Giao acc tức thì</span>
+                            ${firstLiveAcc
+                                ? `<button type="button" class="btn btn-gold" onclick="buyAcc('${escapeHtml(firstLiveAcc.id)}')">Mua Ngay</button>`
+                                : `<button type="button" class="btn btn-gold" onclick="openAccTierModal(${t.value})">Mua Ngay</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function setAccFilter(val) {
+            selectedAccFilter = val;
+            renderAccSection();
+        }
+
+        function openAccTierModal(tierValue) {
+            const tierObj = ACC_TIERS.find(t => t.value === Number(tierValue));
+            const items = sharedState.accounts.filter(a => !a.sold && Number(a.tier) === Number(tierValue));
+            document.getElementById("accModalTitle").textContent = tierObj ? tierObj.label : ("Acc " + formatMoney(tierValue));
+
+            if (!items.length) {
+                document.getElementById("accModalBody").innerHTML = '<div class="section-sub">Mốc acc này tạm hết hàng, vui lòng chọn mốc khác hoặc liên hệ Zalo 0868.455.143.</div>';
+            } else {
+                document.getElementById("accModalBody").innerHTML = items.map(acc => `
+                    <div class="acc-card">
+                        <div class="acc-top-row">
+                            <span class="acc-code">${escapeHtml(acc.id)}</span>
+                            <span class="acc-price">${formatMoney(acc.tier)}</span>
+                        </div>
+                        <div class="acc-title">${escapeHtml(acc.title)}</div>
+                        <div class="acc-desc">${escapeHtml(acc.details)}</div>
+                        <div class="acc-foot">
+                            <span class="section-sub">Giao tự động sau khi mua</span>
+                            <button type="button" class="btn btn-gold" onclick="buyAcc('${escapeHtml(acc.id)}')">Mua Acc Này</button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            document.getElementById("accListModal").classList.remove("hidden");
+        }
+
+        function buyAcc(accId) {
+            if (!requireCustomerLogin("mua acc Blox Fruits")) return;
+            const activeAcc = getCurrentCustomerAccount();
+            const acc = sharedState.accounts.find(a => a.id === accId);
+            if (!acc || acc.sold) {
+                showToast("Acc này đã được mua hoặc không tồn tại!", "error");
+                return;
+            }
+
+            const bal = getActiveWalletAmount();
+            if (bal < Number(acc.tier)) {
+                showToast("Số dư ví (" + formatMoney(bal) + ") không đủ để mua acc " + formatMoney(acc.tier) + "!", "error");
+                return;
+            }
+
+            acc.sold = true;
+            acc.buyerUsername = activeAcc.username;
+            acc.buyerSession = sessionId;
+            if (!sharedState.tierSoldStats) sharedState.tierSoldStats = {};
+            const tierKey = Number(acc.tier);
+            sharedState.tierSoldStats[tierKey] = Number(sharedState.tierSoldStats[tierKey] || 0) + 1;
+
+            sharedState.orders.unshift({
+                id: "MUA-" + acc.id,
+                sessionId,
+                username: activeAcc.username,
+                type: "Mua Acc Blox Fruits",
+                serviceName: acc.id + " - " + acc.title,
+                detail: "Khách: " + activeAcc.username + " • TK: " + acc.user + " | MK: " + acc.pass,
+                amount: Number(acc.tier),
+                status: "completed",
+                time: new Date().toLocaleTimeString("vi-VN")
+            });
+
+            closeModal("accListModal");
+            adjustActiveWallet(-Number(acc.tier));
+            showToast("Mua thành công " + acc.id + "! Xem tài khoản & mật khẩu trong Lịch sử.", "success");
+            openCustomerHistoryModal();
+        }
+
+        /* -------------------------------------------------------------------
+           6. CÀY THUÊ BLOX FRUITS
+           ------------------------------------------------------------------- */
+        function setBoostFilter(mode) {
+            boostFilterMode = mode;
+            document.getElementById("boostFilterAll").classList.toggle("active", mode === "all");
+            document.getElementById("boostFilterHot").classList.toggle("active", mode === "hot");
+            filterServices();
+        }
+
+        function filterServices() {
+            const q = (document.getElementById("boostSearchInput").value || "").trim().toLowerCase();
+            const grid = document.getElementById("boostingGrid");
+            const totalLabel = document.getElementById("boostTotalCountLabel");
+            if (totalLabel) totalLabel.textContent = String(sharedState.services.length);
+
+            const list = sharedState.services.filter(srv => {
+                if (boostFilterMode === "hot" && !srv.hot) return false;
+                if (!q) return true;
+                return srv.name.toLowerCase().includes(q) || srv.req.toLowerCase().includes(q);
+            });
+
+            grid.innerHTML = "";
+
+            if (!list.length) {
+                grid.innerHTML = '<div class="section-sub">Không tìm thấy dịch vụ cày thuê phù hợp.</div>';
+                return;
+            }
+
+            list.forEach(srv => {
+                const card = document.createElement("div");
+                card.className = "boost-card" + (srv.hot ? " featured" : "");
+                card.innerHTML = `
+                    <div class="boost-card-top">
+                        <div class="boost-thumb-box">${renderServiceArtwork(srv)}</div>
+                        <div style="flex: 1; min-width: 0;">
+                            <div class="boost-name">${escapeHtml(srv.name)}</div>
+                            <div class="boost-req">${escapeHtml(srv.req)}</div>
+                        </div>
+                    </div>
+                    <div class="boost-bottom">
+                        <span class="boost-price">${formatMoney(srv.price)}</span>
+                        <button type="button" class="btn btn-cyan" onclick="openBoostingModal('${escapeHtml(srv.id)}')">Đặt Cày</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openBoostingModal(srvId) {
+            if (!requireCustomerLogin("đặt đơn cày thuê")) return;
+            const srv = sharedState.services.find(s => s.id === srvId);
+            if (!srv) return;
+            currentSelectedBoost = srv;
+            document.getElementById("boostModalServiceInfo").textContent = srv.name + " — Giá: " + formatMoney(srv.price);
+            document.getElementById("boostingModal").classList.remove("hidden");
+        }
+
+        function submitBoostingOrder(e) {
+            e.preventDefault();
+            if (!requireCustomerLogin("đặt đơn cày thuê")) return;
+            if (!currentSelectedBoost) return;
+
+            const activeAcc = getCurrentCustomerAccount();
+            const bal = getActiveWalletAmount();
+            if (bal < Number(currentSelectedBoost.price)) {
+                showToast("Số dư ví (" + formatMoney(bal) + ") không đủ cho gói " + formatMoney(currentSelectedBoost.price) + "!", "error");
+                return;
+            }
+
+            const user = document.getElementById("boostAccUser").value.trim();
+            const pass = document.getElementById("boostAccPass").value.trim();
+            const note = document.getElementById("boostAccNote").value.trim();
+
+            sharedState.orders.unshift({
+                id: "CAY-" + Math.floor(1000 + Math.random() * 9000),
+                sessionId,
+                username: activeAcc.username,
+                type: "Đơn Cày Thuê",
+                serviceName: currentSelectedBoost.name,
+                detail: "Khách: " + activeAcc.username + " • TK: " + user + " | MK: " + pass + (note ? " | Ghi chú: " + note : ""),
+                amount: Number(currentSelectedBoost.price),
+                status: "pending",
+                time: new Date().toLocaleTimeString("vi-VN")
+            });
+
+            closeModal("boostingModal");
+            e.target.reset();
+            adjustActiveWallet(-Number(currentSelectedBoost.price));
+            showToast("Đã gửi đơn cày " + currentSelectedBoost.name + " sang Admin!", "success");
+        }
+
+        /* -------------------------------------------------------------------
+           7. HỘP THƯ PHẢN HỒI & LỊCH SỬ CÁ NHÂN
+           ------------------------------------------------------------------- */
+        function handleCustomerFeedback(e) {
+            e.preventDefault();
+            const activeAcc = getCurrentCustomerAccount();
+            const rawName = document.getElementById("fbSenderName").value.trim();
+            const sender = activeAcc ? (rawName + " (@" + activeAcc.username + ")") : rawName;
+            const topic = document.getElementById("fbTopic").value;
+            const content = document.getElementById("fbContent").value.trim();
+
+            sharedState.feedbacks.unshift({
+                id: "FB-" + Math.floor(1000 + Math.random() * 9000),
+                sender,
+                username: activeAcc ? activeAcc.username : "",
+                topic,
+                content,
+                reply: "",
+                time: new Date().toLocaleTimeString("vi-VN")
+            });
+
+            e.target.reset();
+            showToast("Đã gửi phản hồi sang hộp thư Admin!", "success");
+            pushSharedState();
+        }
+
+        function renderCustomerFeedbacks() {
+            const box = document.getElementById("customerFeedbackList");
+            if (!sharedState.feedbacks.length) {
+                box.innerHTML = '<div class="section-sub">Chưa có phản hồi nào.</div>';
+                return;
+            }
+
+            box.innerHTML = sharedState.feedbacks.map(fb => `
+                <div class="fb-item">
+                    <div class="fb-meta">
+                        <strong>${escapeHtml(fb.sender)} • ${escapeHtml(fb.topic)}</strong>
+                        <span>${escapeHtml(fb.time)}</span>
+                    </div>
+                    <div class="fb-content">${escapeHtml(fb.content)}</div>
+                    ${fb.reply ? `<div class="fb-reply"><strong>Admin trả lời:</strong> ${escapeHtml(fb.reply)}</div>` : ""}
+                </div>
+            `).join("");
+        }
+
+        function openCustomerHistoryModal() {
+            const body = document.getElementById("customerHistoryBody");
+            const activeAcc = getCurrentCustomerAccount();
+
+            const myAccs = sharedState.accounts.filter(a => a.sold && (
+                (activeAcc && a.buyerUsername && a.buyerUsername.toLowerCase() === activeAcc.username.toLowerCase()) ||
+                (!activeAcc && a.buyerSession === sessionId)
+            ));
+            const myOrders = sharedState.orders.filter(o => o.type === "Đơn Cày Thuê" && (
+                (activeAcc && o.username && o.username.toLowerCase() === activeAcc.username.toLowerCase()) ||
+                (!activeAcc && o.sessionId === sessionId)
+            ));
+            const myCards = sharedState.topupRequests.filter(r => (
+                (activeAcc && r.username && r.username.toLowerCase() === activeAcc.username.toLowerCase()) ||
+                (!activeAcc && r.sessionId === sessionId)
+            ));
+
+            let html = activeAcc
+                ? `<div class="history-row">
+                        <div>Tài khoản: <strong>${escapeHtml(activeAcc.username)}</strong> (${escapeHtml(activeAcc.id)})</div>
+                        <strong style="color: var(--gold);">Số dư ví: ${formatMoney(activeAcc.balance)}</strong>
+                   </div>`
+                : `<div class="history-row">
+                        <span>Đang xem theo phiên trình duyệt.</span>
+                        <button type="button" class="btn btn-purple" onclick="closeModal('customerHistoryModal'); openCustomerAuthModal('login')">Đăng nhập</button>
+                   </div>`;
+
+            myAccs.forEach(acc => {
+                html += `
+                    <div class="fb-item">
+                        <div class="fb-meta">
+                            <strong style="color: var(--emerald);">ACC ĐÃ MUA: ${escapeHtml(acc.id)}</strong>
+                            <span>${formatMoney(acc.tier)}</span>
+                        </div>
+                        <div class="fb-content">${escapeHtml(acc.title)}</div>
+                        <div class="fb-reply">Tài khoản: <strong>${escapeHtml(acc.user)}</strong> | Mật khẩu: <strong>${escapeHtml(acc.pass)}</strong></div>
+                    </div>
+                `;
+            });
+
+            myOrders.forEach(ord => {
+                const stText = ord.status === "completed" ? "Đã hoàn thành" : (ord.status === "working" ? "Đang cày" : "Chờ xử lý");
+                html += `
+                    <div class="history-row">
+                        <div>
+                            <strong>${escapeHtml(ord.id)} • ${escapeHtml(ord.serviceName)}</strong>
+                            <div class="section-sub">${escapeHtml(ord.detail)}</div>
+                        </div>
+                        <span class="status-chip st-working">${stText}</span>
+                    </div>
+                `;
+            });
+
+            myCards.forEach(c => {
+                const stText = c.status === "approved" ? "Đã duyệt" : (c.status === "rejected" ? "Thẻ sai" : "Chờ duyệt");
+                html += `
+                    <div class="history-row">
+                        <div><strong>Nạp ${escapeHtml(c.type)} - ${formatMoney(c.amount)}</strong> • Seri: ${escapeHtml(c.serial)}</div>
+                        <span class="status-chip st-pending">${stText}</span>
+                    </div>
+                `;
+            });
+
+            if (!myAccs.length && !myOrders.length && !myCards.length) {
+                html += '<div class="section-sub" style="text-align: center; padding: 16px;">Chưa có giao dịch nào.</div>';
+            }
+
+            body.innerHTML = html;
+            document.getElementById("customerHistoryModal").classList.remove("hidden");
+        }
+
+        /* -------------------------------------------------------------------
+           8. KHU VỰC ADMIN QUẢN LÝ
+           ------------------------------------------------------------------- */
+        function handleAdminEntryClick() {
+            if (isAdminLoggedIn) {
+                showAdminDashboard();
+                return;
+            }
+            document.getElementById("adminPassInput").value = "";
+            document.getElementById("adminLoginModal").classList.remove("hidden");
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const inputPass = document.getElementById("adminPassInput").value;
+            if (inputPass !== sharedState.adminPassword) {
+                showToast("Mật khẩu Admin không chính xác!", "error");
+                return;
+            }
+            isAdminLoggedIn = true;
+            closeModal("adminLoginModal");
+            showAdminDashboard();
+            showToast("Đăng nhập khu vực Admin SHOP AHKT thành công!", "success");
+        }
+
+        function showAdminDashboard() {
+            document.getElementById("customerStorefront").classList.add("hidden");
+            document.getElementById("boostingPageView").classList.add("hidden");
+            document.getElementById("adminDashboard").classList.remove("hidden");
+            renderAdminDashboard();
+        }
+
+        function exitAdminToStorefront() {
+            document.getElementById("adminDashboard").classList.add("hidden");
+            document.getElementById("customerStorefront").classList.toggle("hidden", activeCustomerView !== "shop");
+            document.getElementById("boostingPageView").classList.toggle("hidden", activeCustomerView !== "boosting");
+            renderAllUI();
+        }
+
+        function logoutAdminSession() {
+            isAdminLoggedIn = false;
+            exitAdminToStorefront();
+            showToast("Đã thoát phiên Admin.", "info");
+        }
+
+        function switchAdminTab(tabId) {
+            document.querySelectorAll(".admin-tab-content").forEach(el => el.classList.add("hidden"));
+            document.querySelectorAll(".admin-tab-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(tabId).classList.remove("hidden");
+            document.getElementById("btn-" + tabId).classList.add("active");
+            renderAdminDashboard();
+        }
+
+        function updateBadge(id, count) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (count > 0) {
+                el.textContent = String(count);
+                el.classList.remove("hidden");
+            } else {
+                el.classList.add("hidden");
+            }
+        }
+
+        function renderAdminDashboard() {
+            const pendingOrders = sharedState.orders.filter(o => o.type === "Đơn Cày Thuê" && o.status !== "completed").length;
+            const pendingCards = sharedState.topupRequests.filter(c => c.status === "pending").length;
+            const unreadFb = sharedState.feedbacks.filter(f => !f.reply).length;
+
+            updateBadge("badgeTabOrders", pendingOrders);
+            updateBadge("badgeTabCards", pendingCards);
+            updateBadge("badgeTabCustomers", sharedState.customerAccounts.length);
+            updateBadge("badgeTabFeedback", unreadFb);
+
+            // 1. Kho Acc
+            const accBox = document.getElementById("adminAccList");
+            accBox.innerHTML = sharedState.accounts.map(acc => `
+                <div class="history-row">
+                    <div>
+                        <strong>${escapeHtml(acc.id)} • ${formatMoney(acc.tier)}</strong>
+                        <div class="section-sub">${escapeHtml(acc.title)} (${acc.sold ? "Đã bán cho " + escapeHtml(acc.buyerUsername || "Khách") : "Đang bán"})</div>
+                        <div class="section-sub">TK: ${escapeHtml(acc.user)} | MK: ${escapeHtml(acc.pass)}</div>
+                    </div>
+                    <button type="button" class="btn btn-danger" onclick="adminDeleteAcc('${escapeHtml(acc.id)}')">Xóa</button>
+                </div>
+            `).join("");
+
+            // 2. Đơn hàng
+            const ordBox = document.getElementById("adminOrdersList");
+            if (!sharedState.orders.length) {
+                ordBox.innerHTML = '<div class="section-sub">Chưa có đơn hàng nào.</div>';
+            } else {
+                ordBox.innerHTML = sharedState.orders.map(o => `
+                    <div class="history-row">
+                        <div>
+                            <strong>${escapeHtml(o.id)} • ${escapeHtml(o.type)} — ${escapeHtml(o.serviceName)}</strong>
+                            <div class="section-sub">${escapeHtml(o.detail)} • Giá: ${formatMoney(o.amount)} • ${escapeHtml(o.time)}</div>
+                        </div>
+                        <div style="display: flex; gap: 6px;">
+                            ${o.type === "Đơn Cày Thuê" ? `
+                                <button type="button" class="btn btn-cyan" onclick="adminSetOrderStatus('${escapeHtml(o.id)}', 'working')">Đang cày</button>
+                                <button type="button" class="btn btn-emerald" onclick="adminSetOrderStatus('${escapeHtml(o.id)}', 'completed')">Hoàn tất</button>
+                            ` : `<span class="status-chip st-completed">Đã giao</span>`}
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            // 3. Thẻ nạp chờ duyệt
+            const cardBox = document.getElementById("adminCardsList");
+            if (!sharedState.topupRequests.length) {
+                cardBox.innerHTML = '<div class="section-sub">Chưa có thẻ nạp nào.</div>';
+            } else {
+                cardBox.innerHTML = sharedState.topupRequests.map(c => `
+                    <div class="history-row">
+                        <div>
+                            <strong>${escapeHtml(c.id)} • TK Khách: ${escapeHtml(c.username || c.playerName)}</strong>
+                            <div class="section-sub">${escapeHtml(c.type)} ${formatMoney(c.amount)} • Seri: ${escapeHtml(c.serial)} • Mã: ${escapeHtml(c.pin)}</div>
+                        </div>
+                        <div style="display: flex; gap: 6px; align-items: center;">
+                            ${c.status === "pending" ? `
+                                <button type="button" class="btn btn-emerald" onclick="adminReviewCard('${escapeHtml(c.id)}', true)">Duyệt (+${formatMoney(c.amount)})</button>
+                                <button type="button" class="btn btn-danger" onclick="adminReviewCard('${escapeHtml(c.id)}', false)">Từ chối</button>
+                            ` : `<span class="status-chip ${c.status === "approved" ? "st-approved" : "st-rejected"}">${c.status === "approved" ? "Đã duyệt" : "Từ chối"}</span>`}
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            // Chỉnh Top Nạp
+            const topEditBox = document.getElementById("adminTopNapEditList");
+            topEditBox.innerHTML = sharedState.topNap.map((t, idx) => `
+                <div class="history-row">
+                    <input type="text" id="topEditName_${idx}" class="form-control" style="max-width: 140px;" value="${escapeHtml(t.name)}">
+                    <input type="number" id="topEditAmt_${idx}" class="form-control" style="max-width: 140px;" value="${Number(t.amount || 0)}">
+                    <button type="button" class="btn btn-gold" onclick="adminSaveTopNapItem(${idx})">Lưu</button>
+                </div>
+            `).join("");
+
+            // 4. Tài khoản khách đã đăng ký
+            const custBox = document.getElementById("adminCustomersList");
+            document.getElementById("adminTotalCustomersCount").textContent = sharedState.customerAccounts.length + " tài khoản";
+            if (!sharedState.customerAccounts.length) {
+                custBox.innerHTML = '<div class="section-sub">Chưa có khách hàng nào đăng ký tài khoản.</div>';
+            } else {
+                custBox.innerHTML = sharedState.customerAccounts.map(cust => {
+                    const cOrders = sharedState.orders.filter(o => o.username && o.username.toLowerCase() === cust.username.toLowerCase());
+                    const cCards = sharedState.topupRequests.filter(r => r.username && r.username.toLowerCase() === cust.username.toLowerCase());
+                    return `
+                        <div class="fb-item">
+                            <div class="fb-meta">
+                                <strong>${escapeHtml(cust.id)} • ${escapeHtml(cust.username)}</strong>
+                                <span style="color: var(--gold); font-weight: 900;">Số dư: ${formatMoney(cust.balance)}</span>
+                            </div>
+                            <div class="section-sub">Tạo lúc: ${escapeHtml(cust.createdAt)} • Thẻ nạp: ${cCards.length} • Đơn mua/cày: ${cOrders.length}</div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            // 5. Hộp thư phản hồi
+            const fbBox = document.getElementById("adminFeedbackList");
+            fbBox.innerHTML = sharedState.feedbacks.map(fb => `
+                <div class="fb-item">
+                    <div class="fb-meta">
+                        <strong>${escapeHtml(fb.id)} • ${escapeHtml(fb.sender)} (${escapeHtml(fb.topic)})</strong>
+                        <span>${escapeHtml(fb.time)}</span>
+                    </div>
+                    <div class="fb-content">${escapeHtml(fb.content)}</div>
+                    <div style="display: flex; gap: 8px; margin-top: 8px;">
+                        <input type="text" id="fbReplyInput_${escapeHtml(fb.id)}" class="form-control" placeholder="Nhập câu trả lời cho khách..." value="${escapeHtml(fb.reply || "")}">
+                        <button type="button" class="btn btn-emerald" onclick="adminReplyFeedback('${escapeHtml(fb.id)}')">Trả lời</button>
+                    </div>
+                </div>
+            `).join("");
+
+            // 6. Cài đặt & chỉnh giá cày thuê
+            document.getElementById("adminAnnouncementInput").value = sharedState.announcement;
+            const srvPriceBox = document.getElementById("adminServicePriceList");
+            srvPriceBox.innerHTML = sharedState.services.map(srv => `
+                <div class="history-row">
+                    <span style="font-weight: 700; flex: 1;">${escapeHtml(srv.name)}</span>
+                    <input type="number" id="srvPriceInput_${escapeHtml(srv.id)}" class="form-control" style="max-width: 130px;" value="${Number(srv.price)}">
+                    <button type="button" class="btn btn-gold" onclick="adminSaveServicePrice('${escapeHtml(srv.id)}')">Lưu giá</button>
+                </div>
+            `).join("");
+        }
+
+        function handleAdminAddAcc(e) {
+            e.preventDefault();
+            const tier = parseInt(document.getElementById("newAccTier").value, 10);
+            const title = document.getElementById("newAccTitle").value.trim();
+            const details = document.getElementById("newAccDetails").value.trim();
+            const user = document.getElementById("newAccUser").value.trim();
+            const pass = document.getElementById("newAccPass").value.trim();
+
+            sharedState.accounts.unshift({
+                id: "ACC-" + Math.floor(1000 + Math.random() * 9000),
+                tier,
+                title,
+                details,
+                user,
+                pass,
+                sold: false,
+                buyerUsername: "",
+                buyerSession: ""
+            });
+
+            e.target.reset();
+            showToast("Đã đăng acc mới (" + formatMoney(tier) + ") lên shop khách!", "success");
+            pushSharedState();
+        }
+
+        function adminDeleteAcc(accId) {
+            sharedState.accounts = sharedState.accounts.filter(a => a.id !== accId);
+            showToast("Đã xóa acc " + accId + ".", "info");
+            pushSharedState();
+        }
+
+        function adminSetOrderStatus(orderId, status) {
+            const ord = sharedState.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.status = status;
+            showToast("Đã cập nhật trạng thái đơn " + orderId + ".", "success");
+            pushSharedState();
+        }
+
+        function adminReviewCard(cardId, approved) {
+            const req = sharedState.topupRequests.find(c => c.id === cardId);
+            if (!req || req.status !== "pending") return;
+
+            req.status = approved ? "approved" : "rejected";
+            req.claimedByClient = false;
+
+            if (approved) {
+                if (req.username) {
+                    const targetAcc = sharedState.customerAccounts.find(
+                        a => a.username.toLowerCase() === req.username.toLowerCase()
+                    );
+                    if (targetAcc) {
+                        targetAcc.balance = Number(targetAcc.balance || 0) + Number(req.amount || 0);
+                    }
+                }
+                const masked = req.topDisplayName || formatTopDisplayName(req.username || req.playerName);
+                const topEntry = sharedState.topNap.find(t => t.name === masked);
+                if (topEntry) {
+                    topEntry.amount = Number(topEntry.amount || 0) + Number(req.amount || 0);
+                } else {
+                    sharedState.topNap.push({ name: masked, amount: Number(req.amount || 0) });
+                }
+                showToast("Đã duyệt thẻ " + req.id + " và cộng " + formatMoney(req.amount) + "!", "success");
+            } else {
+                showToast("Đã từ chối thẻ " + req.id + ".", "error");
+            }
+            pushSharedState();
+        }
+
+        function adminSaveTopNapItem(idx) {
+            const nameVal = document.getElementById("topEditName_" + idx).value.trim();
+            const amtVal = parseInt(document.getElementById("topEditAmt_" + idx).value, 10) || 0;
+            if (!sharedState.topNap[idx]) return;
+            sharedState.topNap[idx].name = nameVal || "khach***";
+            sharedState.topNap[idx].amount = amtVal;
+            showToast("Đã lưu mục Top Nạp!", "success");
+            pushSharedState();
+        }
+
+        function adminReplyFeedback(fbId) {
+            const fb = sharedState.feedbacks.find(f => f.id === fbId);
+            const inp = document.getElementById("fbReplyInput_" + fbId);
+            if (!fb || !inp) return;
+            fb.reply = inp.value.trim();
+            showToast("Đã gửi phản hồi tới khách hàng!", "success");
+            pushSharedState();
+        }
+
+        function saveAdminAnnouncement() {
+            const val = document.getElementById("adminAnnouncementInput").value.trim();
+            if (!val) return;
+            sharedState.announcement = val;
+            showToast("Đã cập nhật thông báo trang chủ!", "success");
+            pushSharedState();
+        }
+
+        function changeAdminPassword() {
+            const newPass = document.getElementById("newAdminPassInput").value;
+            if (!newPass || newPass.length < 4) {
+                showToast("Mật khẩu mới tối thiểu 4 ký tự!", "error");
+                return;
+            }
+            sharedState.adminPassword = newPass;
+            document.getElementById("newAdminPassInput").value = "";
+            showToast("Đã đổi mật khẩu Admin thành công!", "success");
+            pushSharedState();
+        }
+
+        function adminSaveServicePrice(srvId) {
+            const srv = sharedState.services.find(s => s.id === srvId);
+            const inp = document.getElementById("srvPriceInput_" + srvId);
+            if (!srv || !inp) return;
+            const p = parseInt(inp.value, 10);
+            if (isNaN(p) || p < 0) {
+                showToast("Giá không hợp lệ!", "error");
+                return;
+            }
+            srv.price = p;
+            showToast("Đã cập nhật giá gói " + srv.name + "!", "success");
+            pushSharedState();
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add("hidden");
+        }
+
+        window.addEventListener("DOMContentLoaded", loadInitialState);
+    </script>
 </body>
 </html>
